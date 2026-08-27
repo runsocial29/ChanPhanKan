@@ -1,0 +1,14 @@
+ChanPhanKan Build 207 — Stage 4 HP Heal Spawn Outside Building
+Base: Build 206
+Date: 2026-08-22
+
+Changed ONLY Stage 4 healing pickup:
+- Healing/HP pickup now uses safe outdoor spawn positions around Tuek Daeng.
+- Spawn areas are on the left side, right side, or rear open area outside the building.
+- It will no longer intentionally spawn inside the Red Building.
+
+Unchanged:
+- Build 206 longan safe-spawn and no-entry logic remains unchanged.
+- Stage 4 quiz question 3 remains unchanged.
+- Red Building model, photo points, missions, UI, book and exam systems unchanged.
+- Stage 3, Stage 2 and entrance screen remain unchanged.

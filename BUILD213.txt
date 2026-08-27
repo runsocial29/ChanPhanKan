@@ -1,0 +1,7 @@
+Build 213 — Stage 5 final statue correction
+- Base: Build 210.
+- Uses user's real King Taksin image.
+- Cropped to the actual statue silhouette (body, sword, tassel, hat, sash), not a black rectangle.
+- Correct upright texture orientation.
+- Centered on the original monument pedestal.
+- Original pedestal and all other game systems unchanged.

@@ -1,0 +1,8 @@
+Build 296 — Student Movement and Combat SFX
+Base: Build 295
+- Student walking sound while moving on ground
+- Jump sound on keyboard, touch, and direct jump controls
+- Bow shot sound when an arrow is fired
+- Sword/staff swing sound on melee attack
+- Defeat sound when fruit enemy dies and when student mission fails
+- Background music and all gameplay systems retained

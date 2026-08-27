@@ -1,0 +1,11 @@
+Build 221 — Stage 5 All-Device Tap/Click Jump Fix
+Base: Build 220
+
+Changed only Stage 5 input:
+- Mobile/tablet: quick tap on the 3D canvas = jump.
+- Desktop/laptop: quick left-click on the 3D canvas = jump.
+- Dragging still rotates/moves camera and does not trigger jump.
+- Right click does not trigger jump.
+- UI buttons/modals are excluded.
+- Existing keyboard Space jump remains unchanged.
+- King Taksin, fruit spawns, photo markers, missions, UI and all other stages remain unchanged.

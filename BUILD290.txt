@@ -1,0 +1,36 @@
+Build 290 — HUD Restore + Correct 20-Question Final Summary
+Base: Build 289
+
+FIX 1 — HUD/controls disappearing in every stage
+Root cause:
+Build 289 checked every element whose ID contained modal/quiz/etc.
+Children inside a hidden modal could still appear "visible" by computed style,
+so reading mode stayed active and hid the gameplay HUD permanently.
+
+Build 290:
+- Watches only top-level real overlays.
+- Any element inside .hidden / [hidden] is treated as closed.
+- Clears stale reading-mode classes when each stage loads/pageshow.
+- HUD/joystick/attack/fruit mission HUD hide only while a real reading/photo/exam/dialog window is open.
+- When the window closes, controls restore automatically.
+
+FIX 2 — Final score at Stage 7 = 20 questions
+- Stages 1–5: 3 questions each = 15
+- Stage 6: 2 questions = 2
+- Stage 7: 3 questions = 3
+TOTAL = 20 questions
+
+FIX 3 — Stage 7 score save
+- Corrected old copied code that saved Stage 7 exam as Stage 3.
+- Stage 7 now saves completed[7], scores["7"], examAttempts["7"].
+
+No changes to:
+- 3D scenes
+- knowledge/photo content
+- exam questions/answers
+- weapons
+- marker positions
+- player model
+
+Cache bust = v290
+JavaScript syntax PASS all stages.

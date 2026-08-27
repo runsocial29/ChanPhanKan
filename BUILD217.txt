@@ -1,0 +1,1 @@
+Build 217: Stage 5 only — moved existing Taksin statue group left and down so its small base aligns with the square pedestal. Image, size, opacity, scene, UI, and gameplay unchanged.

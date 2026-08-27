@@ -1,0 +1,7 @@
+Build 295 - Stage Background Music
+- Added idoberg relaxing guitar loop to stages 1-7.
+- Shared loop volume: 22%, with 1.2-second fade-in.
+- Autoplay attempt on entry with first-interaction fallback for iPad/mobile browsers.
+- Music pauses when app is hidden and resumes on return.
+- Returning to menu stops stage music; menu theme resumes via existing Build 294 system.
+- No gameplay, HUD, mission, quiz, model, or stage content changes.

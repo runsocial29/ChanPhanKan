@@ -1,0 +1,16 @@
+Build 291 — Stage 6 Teacher Mission Text Only
+Base: Build 290
+
+Changed ONLY:
+episodes/06-benjamarachutit/js/game.js
+- Teacher Nirun mission wording for Stage 6.
+- Stage 6 is explicitly an exploration/history-evidence stage.
+- Removed weapon / walking-fruit combat mission wording.
+- Mission now leads to the existing 2-question Stage 6 gate exam and Stage 7 unlock.
+- In-game mission status after accepting teacher mission updated to exploration wording.
+
+episodes/06-benjamarachutit/index.html
+- game.js cache-bust only (v291).
+
+No gameplay logic, scenes, markers, photos, knowledge content, questions,
+weapons, player model, HUD system, scoring, or other stages changed.

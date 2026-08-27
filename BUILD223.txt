@@ -1,0 +1,16 @@
+ChanPhanKan Build 223 — Direct Jump Fix, All 7 Stages
+Base: Build 222
+
+แก้ระบบกระโดดทั้ง 7 ด่านโดยตรง:
+- Space = กระโดด
+- Tab = กระโดด (preventDefault ไม่เปลี่ยน focus)
+- มือถือ/แท็บเล็ต: แตะสั้นบนพื้นที่เกม = กระโดด
+- คอม: คลิกซ้ายสั้นบนพื้นที่เกม = กระโดด
+- ลากนิ้ว/ลากเมาส์เกิน threshold = ไม่กระโดด เพื่อคงการหมุนกล้อง
+
+สำคัญ:
+- ด่าน 1-5 ใช้ isGrounded + verticalVelocity เดิมโดยตรง ไม่จำลอง KeyboardEvent
+- ด่าน 7 เรียก triggerJump096 เดิมโดยตรง
+- ด่าน 6 เดิมไม่มีระบบกระโดด จึงเพิ่ม vertical physics จริง (velocity/gravity/ground reset)
+- ลบ handler Build 222 ที่จำลอง Space ออกจากทุกด่าน
+- ไม่แก้โมเดล ฉาก UI ภารกิจ ข้อสอบ progression พระเจ้าตาก หมุดภาพ หรือ spawn

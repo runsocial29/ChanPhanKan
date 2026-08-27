@@ -1,0 +1,13 @@
+ChanPhanKan Build 196 — Stage 2 Stair Photo Pin Fix
+Base: Build 195
+Date: 2026-08-22
+
+Change:
+- Moved ONLY the photo marker for the staircase image to the lower approach, before the stairway, so the real staircase is clearly visible from the marker.
+
+Unchanged:
+- Both cannons remain exactly as in Build 195.
+- Fruit spawn/stair fix remains exactly as in Build 195.
+- Other photo pins remain unchanged.
+- Entrance screen remains locked and unchanged.
+- All other stages and systems remain unchanged.

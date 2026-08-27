@@ -1,0 +1,15 @@
+ChanPhanKan Build 202 — Stage 3 Quiz Choice Shuffle
+Base: Build 201
+Date: 2026-08-22
+
+Changed ONLY the answer-choice ordering/correct indices for the three Stage 3 questions:
+- Question 1 correct choice -> ก.
+- Question 2 correct choice -> ข.
+- Question 3 correct choice -> ค.
+The factual correct answers themselves are unchanged; only their positions were rearranged.
+
+Unchanged:
+- Approved Khuk Khi Kai model from Build 201 remains unchanged.
+- Stage 3 gameplay, missions, enemies, knowledge/photo points, controls and UI unchanged.
+- Stage 2 remains locked as approved in Build 200.
+- Entrance screen and all other stages/systems unchanged.

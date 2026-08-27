@@ -1,0 +1,26 @@
+ChanPhanKan Build 203 — Stage 3 Quiz + Strict Sequential Progression Fix
+Base: Build 202
+Date: 2026-08-22
+
+FIX 1 — Stage 3 quiz:
+- Question 1 correct answer = ก.
+- Question 2 correct answer = ข.
+- Question 3 correct answer = ค.
+- Correct factual content is unchanged; only the visible choice order changed.
+- Choice labels are explicitly shown as ก ข ค ง.
+
+FIX 2 — Progression:
+- Added a startup repair/audit that verifies real passed exam state for Stages 1–5.
+- Stage 5 cannot stay unlocked unless Stage 4 exam is genuinely passed.
+- Any stale/corrupt completed-stage flags from previous builds are removed automatically.
+- Progress remains strictly sequential.
+
+FIX 3 — Future Stage 5 completion:
+- Corrected an old copied progression bug in Stage 5 that incorrectly wrote Stage 3 completion/unlocked Stage 4.
+- Stage 5 now correctly records completion of Stage 5 and unlocks Stage 6.
+
+UNCHANGED:
+- Approved Stage 3 Khuk Khi Kai model from Build 201.
+- Stage 2 remains locked as approved in Build 200.
+- Entrance screen remains unchanged.
+- Other gameplay/UI/content unchanged.

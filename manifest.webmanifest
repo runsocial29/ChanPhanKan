@@ -1,0 +1,17 @@
+{
+  "name": "จันท์ผ่านกาล",
+  "short_name": "จันท์ผ่านกาล",
+  "description": "เกม 3D เรียนรู้ประวัติศาสตร์ท้องถิ่นจังหวัดจันทบุรี",
+  "start_url": "./index.html?pwa=1",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "fullscreen"
+  ],
+  "orientation": "landscape",
+  "background_color": "#071b2d",
+  "theme_color": "#071b2d",
+  "lang": "th",
+  "icons": []
+}

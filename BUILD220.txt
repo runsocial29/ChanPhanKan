@@ -1,0 +1,9 @@
+Build 220 — Stage 5 Mobile/Tablet Tap Jump Fix
+Base: Build 219
+
+Changed only Stage 5 touch input:
+- Quick tap on the 3D canvas triggers jump on mobile/tablet.
+- Dragging does not trigger jump.
+- UI buttons/modals are excluded.
+- Existing desktop keyboard controls remain unchanged.
+- King Taksin placement, fruit spawns, photo markers, missions, UI and other stages remain unchanged.

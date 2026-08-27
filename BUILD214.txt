@@ -1,0 +1,1 @@
+Build 214: Stage 5 only. Same size/height as Build 213; statue shifted left; only edge-connected black background removed; face/body retain original opacity and intensity. All other game systems unchanged.

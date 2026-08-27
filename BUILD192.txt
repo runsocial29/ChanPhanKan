@@ -1,0 +1,7 @@
+ChanPhanKan Build 192
+Entrance Background Finalization
+- Build 191 retained as base.
+- Fixed the entrance background layer so the image is visible behind the full menu instead of the plain blue page background.
+- Existing school entrance image remains the default background.
+- Existing Settings > entrance background image upload/reset remains available.
+- No gameplay, stage, character rig, quiz, control, weapon, camera, or progression systems changed.

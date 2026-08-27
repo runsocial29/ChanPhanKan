@@ -1,0 +1,6 @@
+ChanPhanKan Build 205
+Base: Build 204
+Stage 4 only:
+- Replaced quiz question 3 with a question about dismantling Pom Phikhat Khasuek and constructing the Red Building.
+- Walking longan fruit is checked at spawn and relocated to an open side of the Red Building if it appears inside/too close to the building.
+Everything else remains unchanged.

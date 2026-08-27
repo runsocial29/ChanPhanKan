@@ -1,0 +1,15 @@
+ChanPhanKan Build 209 — Stage 5 King Taksin Real Cutout on Original Base
+Base: Build 208
+Date: 2026-08-22
+
+Stage 5 only:
+- Removed the Build 208 framed photograph.
+- Used the user's latest real King Taksin statue image only.
+- Removed the black photo background to create a transparent PNG cutout.
+- Hid only the old 3D King Taksin figure.
+- Kept the original in-game monument pedestal/base unchanged.
+- Placed the transparent real statue cutout directly on top of that original base.
+- The cutout rotates only around Y to face the camera, following the same presentation idea as the Rama V statue in Stage 6.
+- No photo frame, no photographic pedestal, no photographic background.
+
+Everything else remains unchanged.

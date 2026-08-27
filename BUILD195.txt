@@ -1,0 +1,14 @@
+ChanPhanKan Build 195 — Stage 2 Cannon Direction + Stair Fruit Fix
+Base: Build 194
+Date: 2026-08-22
+
+Changes are limited to Stage 2 only:
+1. Both Armstrong cannons are rotated 180 degrees from Build 194, so the muzzle points toward the opposite side / teacher side as requested.
+2. The fruit monster that could appear on or behind the white chedi is now spawned only along the front staircase area.
+3. That fruit monster has a smaller patrol radius so it stays visible on the stair approach and does not wander into the forest behind the chedi.
+
+Unchanged:
+- Entrance screen is locked and unchanged.
+- Stage 2 photo pin fix remains unchanged.
+- Other fruit spawns remain unchanged.
+- All other stages and systems remain unchanged.

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#75c5ef">
+  <title>จันท์ผ่านกาล — ด่าน 1 ค่ายเนินวง</title>
+  <link rel="stylesheet" href="css/game.css?v=290">
+
+<style id="b306-tablet-mission-scroll-fix">
+@media (min-width: 768px) and (max-width: 1366px) and (pointer: coarse) {
+  .mission-modal .modal-body,
+  .mission-dialog .modal-body,
+  #missionModal .modal-body,
+  #missionPanel .modal-body,
+  .mission-content,
+  .mission-scroll {
+    max-height: 62vh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: auto;
+    touch-action: pan-y !important;
+  }
+  .mission-modal .modal-body::-webkit-scrollbar,
+  .mission-dialog .modal-body::-webkit-scrollbar,
+  #missionModal .modal-body::-webkit-scrollbar,
+  #missionPanel .modal-body::-webkit-scrollbar,
+  .mission-content::-webkit-scrollbar,
+  .mission-scroll::-webkit-scrollbar { width: 10px; }
+}
+</style>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="จันท์ผ่านกาล">
+<meta name="mobile-web-app-capable" content="yes">
+
+<style id="b311-ios-standalone-style">
+#iosInstallButton311,#iosInstallHelp311{display:none}
+html.b311-ios-safari #iosInstallButton311{
+  display:block;width:100%;box-sizing:border-box;margin-top:9px;padding:12px 14px;
+  border:0;border-radius:12px;background:#111;color:#fff;font-weight:900;font-size:15px
+}
+html.b311-ios-safari #iosInstallHelp311{
+  margin-top:8px;padding:10px 11px;border-radius:10px;background:rgba(255,255,255,.09);
+  color:#fff;font-size:12px;line-height:1.5;text-align:left
+}
+html.b311-ios-safari:not(.b311-ios-standalone) #mobileLaunchButton{
+  display:none!important;
+}
+</style>
+
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#071b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="จันท์ผ่านกาล">
+</head>
+<body>
+  <canvas id="gameCanvas" tabindex="0"></canvas>
+
+  <div id="mobileLaunchGate" class="mobile-launch-gate hidden">
+    <div class="mobile-launch-card">
+      <div class="mobile-launch-icon">📱</div>
+      <h2>เล่นเกมบนมือถือ</h2>
+      <p>กดปุ่มด้านล่างเพื่อเข้าโหมดเต็มจอแนวนอน</p>
+      <button id="mobileLaunchButton" class="mobile-launch-button">▶ เล่นแบบเต็มจอแนวนอน</button>
+      <small id="mobileLaunchHint">หากเครื่องไม่หมุนอัตโนมัติ ให้หมุนมือถือเป็นแนวนอนหลังจากกดปุ่ม</small>
+    </div>
+  </div>
+
+
+  <div id="loading" class="overlay">
+    <div class="loading-card">
+      <div class="crest">๑</div>
+      <div class="kicker">จันท์ผ่านกาล</div>
+      <h1>ด่านที่ 1 — ค่ายเนินวง</h1>
+      <p>กำลังเตรียมพื้นที่สำรวจ...</p>
+      <div class="loading-bar"><span></span></div>
+    </div>
+  </div>
+
+  <section id="intro" class="overlay hidden">
+    <div class="intro-card">
+      <div class="kicker">รัชกาลที่ 3</div>
+      <h1>ค่ายเนินวง</h1>
+      <p>รับบทเป็นนักเรียนผู้สำรวจ เดินทางไปพบครูนิรันต์ ศึกษาประตูค่ายและปืนใหญ่ แล้วตอบคำถามเพื่อบันทึกความรู้</p>
+      <div class="control-hints">
+        <span><b>WASD</b> เดิน</span>
+        <span><b>Shift</b> วิ่ง</span>
+        <span><b>ลากเมาส์</b> หมุนกล้อง</span>
+        <span><b>E</b> โต้ตอบ</span>
+      </div>
+      <button id="enterGame" class="gold-button">เข้าสู่ด่าน</button>
+    </div>
+  </section>
+
+  <div id="hud" class="hidden">
+    <section class="mission-card">
+      <div class="mission-kicker">ภารกิจปัจจุบัน</div>
+      <div id="missionText">เดินไปพูดคุยกับครูนิรันต์</div>
+      <div class="mission-progress"><span id="missionBar"></span></div>
+    </section>
+
+    <section class="player-card">
+      <div class="avatar">นร.</div>
+      <div>
+        <b id="playerName">นักสำรวจ</b>
+        <small id="playerRoom">ม.3</small>
+      </div>
+    </section>
+
+    <section class="score-card">⭐ <b id="score">0</b></section>
+
+    <section id="miniMapPanel" class="minimap-panel">
+      <div class="minimap-title">แผนที่ค่ายเนินวง</div>
+      <canvas id="miniMap" width="220" height="220"></canvas>
+      <div class="minimap-legend">
+        <span><i class="legend-player"></i>ผู้เล่น</span>
+        <span><i class="legend-teacher"></i>ครู</span>
+        <span><i class="legend-photo"></i>ภาพจริง</span>
+      </div>
+    </section>
+
+    <section class="evidence-card">
+      <div>📷 จุดภาพจริง</div>
+      <b><span id="photoFoundCount">0</span> / 4</b>
+    </section>
+    <section class="knowledge-card">
+      <div>📚 จุดความรู้</div>
+      <b><span id="bookReadCount">0</span> / 1</b>
+    </section>
+    <section class="exam-status-card">
+      <div>📝 แบบทดสอบ</div>
+      <b id="examHudStatus">ยังไม่ผ่าน</b>
+    </section>
+
+    <button id="menuButton" class="menu-button">← กลับเมนู</button>
+    <div id="interactionPrompt" class="interaction hidden">กด <b>E</b> เพื่อโต้ตอบ</div>
+  </div>
+
+  <section id="dialogModal" class="modal hidden">
+    <div class="dialog-card">
+      <div class="portrait teacher-photo265"><img src="assets/teacher-nirun-real.jpg" alt="ครูนิรันต์"></div>
+      <div class="dialog-content">
+        <div class="speaker">ครูนิรันต์</div>
+        <p id="dialogText"></p>
+        <div class="dialog-actions">
+          <button id="dialogPrimary" class="gold-button">รับภารกิจ</button>
+          <button id="dialogClose" class="dark-button">ปิด</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="infoModal" class="modal hidden">
+    <div class="info-card">
+      <button id="closeInfo" class="close-button">×</button>
+      <div class="kicker">บันทึกนักสำรวจ</div>
+      <h2>ปืนใหญ่และการป้องกันค่าย</h2>
+      <p>ปืนใหญ่เป็นส่วนหนึ่งของระบบป้องกันค่าย โดยจัดวางตามแนวกำแพงเพื่อเฝ้าระวังและรับมือภัยคุกคามที่อาจเข้ามาทางเส้นทางสำคัญ</p>
+      <button id="openQuiz" class="gold-button">ทำคำถามประจำด่าน</button>
+    </div>
+  </section>
+
+  <section id="quizModal" class="modal hidden">
+    <div class="exam-card">
+      <button id="closeQuiz" class="close-button">×</button>
+      <div class="exam-header">
+        <div>
+          <div class="kicker">แบบทดสอบปลดล็อกด่าน</div>
+          <h2>ค่ายเนินวง</h2>
+        </div>
+        <div id="examProgress" class="exam-progress">ข้อ 1 / 3</div>
+      </div>
+      <div class="exam-rule">เกณฑ์ผ่าน 70% · ต้องอ่านสมุดความรู้และดูภาพจริงครบก่อนสอบ</div>
+      <h3 id="examQuestion"></h3>
+      <div id="examAnswers" class="exam-answers"></div>
+      <div id="examFeedback" class="exam-feedback hidden"></div>
+      <div class="exam-actions">
+        <button id="examNext" class="gold-button" disabled>ยืนยันคำตอบ</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="completeModal" class="modal hidden">
+    <div class="complete-card">
+      <div class="trophy">🏆</div>
+      <div class="kicker">ผ่านด่านแล้ว</div>
+      <h2>นักสำรวจค่ายเนินวง</h2>
+      <p>คุณสำรวจสถานที่สำคัญและตอบคำถามประจำด่านสำเร็จ</p>
+      <div class="final-score">คะแนนด่านนี้ <b id="finalScore">0</b></div>
+      <button id="nextStage187" class="gold-button">ไปด่านที่ 2 ป้อมไพรีพินาศ →</button>
+      <button id="exploreMore" class="dark-button">อยู่สำรวจด่านนี้ต่อ</button>
+      <button id="backToMain" class="dark-button">กลับหน้าเมนู</button>
+    </div>
+  </section>
+
+
+  <section id="photoModal" class="modal hidden">
+    <div class="photo-card">
+      <button id="closePhoto" class="close-button">×</button>
+      <div class="kicker">ภาพสถานที่จริง</div>
+      <h2 id="photoTitle">ค่ายเนินวง</h2>
+      <img id="photoImage" src="" alt="ภาพสถานที่จริงค่ายเนินวง">
+      <p id="photoDescription"></p>
+      <div class="photo-note">ภาพนี้ใช้ประกอบการเรียนรู้และเปรียบเทียบกับฉากจำลองภายในเกม</div>
+    </div>
+  </section>
+
+
+  <section id="bookModal" class="modal hidden">
+    <div class="book-shell">
+      <button id="closeBook" class="close-button">×</button>
+      <div class="book-topbar">
+        <span>📖 จุดความรู้</span>
+        <b id="bookProgress">หน้า 1 / 6</b>
+      </div>
+      <div class="open-book">
+        <article class="book-page book-left">
+          <div class="book-emblem">จันท์ผ่านกาล</div>
+          <h2 id="bookHeading">ค่ายเนินวง</h2>
+          <div class="book-divider"></div>
+          <p id="bookBody"></p>
+        </article>
+        <article class="book-page book-right">
+          <div class="book-illustration">
+            <div class="mini-fort">
+              <span class="mini-wall"></span>
+              <span class="mini-gate"></span>
+              <span class="mini-tower"></span>
+            </div>
+          </div>
+          <div class="book-fact-title">บันทึกนักสำรวจ</div>
+          <p id="bookTip">อ่านข้อมูลให้ครบทุกหน้าเพื่อรับคะแนนความรู้</p>
+          <div id="bookReadStatus" class="book-read-status">ยังอ่านไม่ครบ</div>
+        </article>
+      </div>
+      <div class="book-controls">
+        <button id="bookPrev" class="dark-button">← ก่อนหน้า</button>
+        <button id="bookNext" class="gold-button">หน้าถัดไป →</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="mobileControls" class="mobile-controls hidden">
+    <div id="joystickZone" class="joystick-zone" aria-label="จอยเดิน">
+      <div class="joystick-base">
+        <div id="joystickKnob" class="joystick-knob"></div>
+      </div>
+      <span>เดิน</span>
+    </div>
+
+    <div id="lookZone" class="look-zone" aria-label="ลากเพื่อหมุนกล้อง">
+      <span>ลากเพื่อหมุนกล้อง</span>
+    </div>
+
+    <div class="mobile-actions">
+      <button id="mobileRun" class="mobile-action run-action">วิ่ง</button>
+      <button id="mobileJump" class="mobile-action jump-action">⤒</button>
+      <button id="mobileAction" class="mobile-action interact-action">E</button>
+    </div>
+  </div>
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="../../shared/landmark-sign.js"></script>
+  <script src="../../shared/player-sfx.js?v=299"></script>
+  <script src="../../shared/mobile-stage-continuation.js?v=305"></script>
+  <script src="js/game.js?v=296"></script>
+  <script src="../../shared/stage-music.js?v=301"></script>
+
+<script id="b311-ios-standalone-helper">
+(function(){
+  const isiPhone=/iPhone|iPod/i.test(navigator.userAgent);
+  if(!isiPhone) return;
+
+  const standalone=(navigator.standalone===true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+
+  document.documentElement.classList.add("b311-ios-safari");
+  if(standalone) document.documentElement.classList.add("b311-ios-standalone");
+
+  const launch=document.getElementById("mobileLaunchButton");
+  const card=launch && launch.closest(".mobile-launch-card");
+
+  if(card && !document.getElementById("iosInstallButton311")){
+    const btn=document.createElement("button");
+    btn.id="iosInstallButton311";
+    btn.type="button";
+    btn.textContent=standalone ? "▶ เข้าเกมเต็มจอ iPhone" : " วิธีเปิดเต็มจอ iPhone";
+
+    const help=document.createElement("div");
+    help.id="iosInstallHelp311";
+    help.style.display="none";
+
+    card.insertBefore(btn, launch || card.firstChild);
+    if(launch) card.insertBefore(help, launch.nextSibling);
+    else card.appendChild(help);
+
+    btn.addEventListener("click",function(e){
+      e.preventDefault();
+      e.stopPropagation();
+
+      if(standalone){
+        help.style.display="none";
+        if(launch) launch.click();
+        return;
+      }
+
+      help.style.display="block";
+      help.innerHTML=
+        '<b>iPhone ต้องเพิ่มเกมไปยังหน้าจอโฮมก่อนจึงจะเปิดแบบเต็มพื้นที่ได้</b><br>'+
+        '1) แตะปุ่ม <b>แชร์</b> ของ Safari<br>'+
+        '2) เลือก <b>เพิ่มไปยังหน้าจอโฮม</b><br>'+
+        '3) เปิด “จันท์ผ่านกาล” จากไอคอนบนหน้าจอโฮม<br>'+
+        '4) จากนั้นกดปุ่ม “เข้าเกมเต็มจอ iPhone”';
+    },{passive:false});
+  }
+
+  // In iPhone standalone mode, force Back Menu to the actual root menu.
+  if(standalone){
+    document.addEventListener("click",function(e){
+      const a=e.target.closest && e.target.closest('a.back, a[href*="../../index.html"]');
+      if(!a) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const target=new URL("../../index.html?resumeMusic=1&iosStandalone=1", location.href).href;
+      location.assign(target);
+    },true);
+  }
+})();
+</script>
+
+
+
+<script id="b313-ios-standalone-backmenu-fix">
+(function(){
+  const isiPhone=/iPhone|iPod/i.test(navigator.userAgent);
+  if(!isiPhone) return;
+
+  const standalone=(navigator.standalone===true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  if(!standalone) return;
+
+  const rootUrl=new URL("../../index.html?resumeMusic=1&pwa=1&fromStandalone=1", location.href).href;
+
+  function isBackMenu(el){
+    if(!el || !el.closest) return null;
+    const a=el.closest("a,button");
+    if(!a) return null;
+    const txt=(a.textContent||"").trim();
+    const href=(a.getAttribute && a.getAttribute("href")) || "";
+    const cls=(a.className||"").toString();
+    if(
+      /กลับเมนู|เมนูหลัก/i.test(txt) ||
+      /\bback\b/i.test(cls) ||
+      /(?:^|\/)\.\.\/\.\.\/index\.html/i.test(href)
+    ) return a;
+    return null;
+  }
+
+  function goMenu313(ev){
+    const a=isBackMenu(ev && ev.target);
+    if(!a) return;
+    if(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    }
+    try{
+      // Replace current stage entry so iOS standalone does not keep a broken stage history entry.
+      location.replace(rootUrl);
+    }catch(_){
+      location.href=rootUrl;
+    }
+  }
+
+  function patchLinks(){
+    document.querySelectorAll('a.back, a[href*="../../index.html"], a[href*="../index.html"]').forEach(a=>{
+      const txt=(a.textContent||"").trim();
+      if(/กลับเมนู|เมนูหลัก/i.test(txt) || a.classList.contains("back")){
+        a.setAttribute("href",rootUrl);
+        a.setAttribute("target","_self");
+        a.removeAttribute("download");
+      }
+    });
+  }
+
+  patchLinks();
+  new MutationObserver(patchLinks).observe(document.documentElement,{subtree:true,childList:true});
+
+  // Capture both pointer/touch and click because some stage handlers suppress one or the other.
+  document.addEventListener("pointerdown",goMenu313,true);
+  document.addEventListener("touchend",goMenu313,{capture:true,passive:false});
+  document.addEventListener("click",goMenu313,true);
+})();
+</script>
+
+</body>
+</html>

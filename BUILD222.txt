@@ -1,0 +1,21 @@
+Build 222 — All Stages, All Devices Tap/Click Jump
+Base: Build 221
+
+Applied to EVERY stage game.js:
+- Mobile/tablet: quick tap on the 3D canvas = jump.
+- Desktop/laptop: quick left-click on the 3D canvas = jump.
+- Dragging does not trigger jump.
+- Right click does not trigger jump.
+- UI buttons/modals are excluded.
+- Existing Space-bar jump remains unchanged.
+- Duplicate Stage-5-only tap handlers from Builds 220/221 are removed before applying the unified handler.
+
+No changes to:
+- Stage layouts
+- Models
+- King Taksin placement
+- Fruit spawns
+- Photo markers
+- Quizzes
+- UI
+- Progression

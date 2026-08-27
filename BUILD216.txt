@@ -1,0 +1,7 @@
+Build 216 — Stage 5 King Taksin base alignment fix
+Base: Build 215
+
+Changed ONLY the placement of the existing approved King Taksin cutout:
+- Shifted the whole statue image slightly further left.
+- Lowered it slightly so the small statue base in the image sits directly on top of the square monument pedestal.
+- Kept the same image, size, opacity, silhouette cleanup, and all gameplay systems unchanged.

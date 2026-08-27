@@ -1,0 +1,15 @@
+Build 272 — Stage 5 Freeze Fix
+Base: Build 271
+
+อาการ:
+- ด่าน 5 เปิดฉากได้ แต่หลังปุ่มเข้าเกมภาพดูเหมือนค้าง
+- HUD แสดงแล้ว แปลว่า enterGame ทำงาน แต่ game update/camera มีโอกาสถูกหยุดโดย runtime error ของระบบประกอบฉาก
+
+แก้เฉพาะด่าน 5:
+1) เมื่อกดเข้าเกม กล้องจับตำแหน่งผู้เล่นทันที
+2) แยกระบบ NPC/environment/minimap/pins ออกจาก movement loop ด้วย error isolation
+   หากระบบประกอบฉากจุดใดมี runtime error การเดิน กล้อง และตัวละครจะไม่หยุดตาม
+3) ไม่แก้โมเดล ฉาก ภารกิจ เนื้อหา ข้อสอบ หรือด่านอื่น
+4) คง Build 271 progression fix และ Build 270 next-stage flow
+
+ตรวจ node --check ผ่าน main.js และ game.js ทั้ง 7 ด่าน

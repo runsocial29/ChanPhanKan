@@ -1,0 +1,14 @@
+ChanPhanKan Build 208 — Stage 5 Real King Taksin Photo
+Base: Build 207
+Date: 2026-08-22
+
+Changed ONLY Stage 5:
+- Replaced the old King Taksin statue/model presentation with the user's real photograph.
+- Source image used: พระเจ้าตาก 2.jpg
+- Copied to: episodes/05-*/assets/photos/king-taksin-real.jpg
+- The old Taksin model meshes are hidden when identifiable by name.
+- Added a framed real-photo plane at the monument area, following the same idea as the real-photo treatment used in Stage 6.
+
+Unchanged:
+- Stage 4 remains locked as approved in Build 207.
+- Stage 3, Stage 2, entrance screen, missions, enemies, quiz logic, photo points and other systems remain unchanged.

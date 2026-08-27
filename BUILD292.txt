@@ -1,0 +1,21 @@
+Build 292 — Stage 6 Tablet Teacher Mission Scroll
+Base: Build 291
+
+Changed ONLY Stage 6 presentation:
+- Added touch-tablet media rule (701–1400 CSS px, coarse pointer).
+- Teacher mission card uses a fixed viewport-height flex layout.
+- Mission body scrolls vertically with touch momentum.
+- Visible scrollbar added for tablet.
+- Accept/Close buttons remain accessible at the bottom.
+- Existing phone layout is intentionally unchanged.
+
+No changes to:
+- Teacher mission wording
+- Game logic
+- 3D scene
+- HUD/read-mode behavior
+- Knowledge/photo pins
+- Exam questions/scores
+- Other stages
+
+Stage 6 JavaScript syntax: PASS

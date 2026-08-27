@@ -1,0 +1,15 @@
+ChanPhanKan Build 200 — Stage 2 Heal Pickup Hill-Surface Fix
+Base: Build 199
+Date: 2026-08-22
+
+Change in Stage 2 only:
+- The healing pickup still randomly chooses from the same spawn points.
+- Its Y position now uses terrainHeightAt(x,z), so every random spawn is placed on the actual hill/platform surface instead of at y=0 under the terrain.
+
+Unchanged:
+- Book point and exam point remain as Build 199.
+- Cannon direction unchanged.
+- Fruit spawn behavior unchanged.
+- Photo pins unchanged.
+- Removed tree remains removed.
+- Entrance screen and all other stages/systems unchanged.

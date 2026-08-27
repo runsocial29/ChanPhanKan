@@ -1,0 +1,13 @@
+ChanPhanKan Build 197 — Stage 2 Remove One Tree
+Base: Build 196
+Date: 2026-08-22
+
+Change:
+- Removed ONLY the single tree at Stage 2 coordinates x=-4, z=-8, the tree beside the lower stair/photo-marker area shown in the user's screenshot.
+
+Unchanged:
+- Cannon direction remains exactly as Build 196.
+- Fruit spawn/stair behavior remains exactly as Build 196.
+- Photo-pin positions remain exactly as Build 196.
+- Entrance screen remains locked and unchanged.
+- All other trees, stages, UI, missions, controls, and systems remain unchanged.

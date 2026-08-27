@@ -1,0 +1,12 @@
+ChanPhanKan Build 210 — Stage 5 King Taksin Orientation Fix
+Base: Build 209
+Date: 2026-08-22
+
+Changed ONLY:
+- Fixed the real King Taksin cutout being upside down by vertically flipping its texture mapping.
+
+Unchanged:
+- Same user-provided King Taksin image/cutout.
+- Same original monument base and placement.
+- No frame/background.
+- All Stage 5 gameplay and all other stages remain unchanged.

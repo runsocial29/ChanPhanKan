@@ -1,0 +1,19 @@
+ChanPhanKan Build 204 — Stage 3 Add Interior Real-Photo Pin
+Base: Build 203
+Date: 2026-08-22
+
+Stage 3 only:
+- Added the user's real interior photograph of Khuk Khi Kai as a NEW fourth photo point.
+- New title: "ภายในคุกขี้ไก่"
+- The real photo is stored at:
+  episodes/03-khuk-khi-kai/assets/photos/khuk-user-interior.jpg
+- New marker placed at x=14, z=-10 in an open area beside the prison so it is easy to see and collect.
+- Stage 3 real-photo counter is now 0/4.
+- Stage 3 requires all 4 real-photo points before completion.
+
+Unchanged:
+- Stage 3 quiz fixes from Build 203.
+- Sequential stage progression fixes from Build 203.
+- Approved Khuk Khi Kai model.
+- Stage 2 and entrance screen remain unchanged.
+- All other stages and gameplay systems unchanged.

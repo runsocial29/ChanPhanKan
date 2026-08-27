@@ -1,0 +1,16 @@
+Build 285 — Stage 7 Runtime Freeze Fix
+Base: Build 284
+
+อาการ:
+- ด่าน 7 เปิดฉากได้และ HUD แสดง แต่หลังเข้าสู่เกมการควบคุมค้าง
+
+แก้เฉพาะด่าน 7:
+1) แยก NPC/environment/minimap/teacher pin/photo pins/knowledge pin/exam pin
+   ด้วย try/catch เพื่อให้ error จุดใดจุดหนึ่งไม่หยุด movement loop
+2) render loop ไม่หยุดถ้า update() มี runtime error
+3) เมื่อกดเข้าสู่ด่าน รีเซ็ต keys / mobile movement / run state
+4) บังคับกล้องจับผู้เล่นทันที และ focus canvas ใหม่
+5) ป้องกัน setup mobile controls / viewport error ไม่ให้เกมค้าง
+6) cache bust game.js/css เป็น v=285
+
+ไม่แก้ฉากวังสวนบ้านแก้ว เนื้อหา รูปภาพ รถยนต์ ครู แบบทดสอบ หรือด่านอื่น

@@ -1,0 +1,15 @@
+ChanPhanKan Build 199 — Stage 2 Book & Exam Pin Height Fix
+Base: Build 198
+Date: 2026-08-22
+
+Changes in Stage 2 only:
+- Raised the Knowledge Book point from ground level to the upper hill/platform level.
+- Raised the Exam point from ground level to the upper hill/platform level.
+- Updated both floating animations so they remain above the hill instead of dropping back below it.
+
+Unchanged:
+- Cannon direction remains unchanged.
+- Fruit spawn/stair behavior remains unchanged.
+- Photo-pin positions remain unchanged.
+- Tree removal from Build 198 remains unchanged.
+- Entrance screen and all other stages/systems remain unchanged.

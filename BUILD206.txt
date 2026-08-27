@@ -1,0 +1,19 @@
+ChanPhanKan Build 206 — Stage 4 Longan Outside-Building Fix
+Base: Build 205
+Date: 2026-08-22
+
+Changed ONLY the walking longan enemies in Stage 4:
+- Replaced their old spawn positions with safe random spawn pools outside Tuek Daeng.
+- Fruit 1 spawns on the open left side.
+- Fruit 2 spawns on the open right side.
+- Fruit 3 spawns in the open rear area.
+- Added a hard exclusion rectangle around the real building footprint with extra padding.
+- Chase movement cannot cross into the building exclusion zone.
+- Patrol movement cannot cross into the building exclusion zone.
+- Reduced each longan's home roaming radius slightly to keep it in open outdoor space.
+
+Unchanged:
+- Stage 4 quiz question 3 from Build 205 remains unchanged.
+- Red Building model, photo points, book, exam, UI and missions unchanged.
+- Stage 3 remains as approved in Build 204.
+- Stage 2 and entrance screen remain unchanged.

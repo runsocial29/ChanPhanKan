@@ -1,0 +1,6 @@
+ChanPhanKan Build 300
+- Fixed master-volume slider visual fill: 100% now fills the entire track.
+- Fixed stage 1-7 background music disappearing.
+- Stage music is independent from the menu theme toggle and follows master sound/volume only.
+- Added robust retry on first user interaction, canplay, focus, pageshow, and visibility return.
+- Preserved all Build 299 sound effects and celebration audio.

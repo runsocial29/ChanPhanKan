@@ -1,0 +1,6 @@
+Build 294 — Menu Music Control Fix
+- Preserve music setting when saving sound/motion settings.
+- Music button toggles reliably without first-pointer race.
+- Attempt audible autoplay on menu load; fallback to first user interaction per browser policy.
+- Resume menu music when returning from every stage via Back to Menu.
+- Keep stage/game systems unchanged.

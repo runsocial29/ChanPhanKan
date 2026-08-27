@@ -1,0 +1,6 @@
+BUILD 304 — Mobile landscape continuation fix only
+- Base: Build 302 (keeps approved mobile photo scrolling)
+- Mobile stage-to-stage continuation now stays inside the original fullscreen/landscape document via a same-origin continuation frame.
+- Desktop stage navigation unchanged.
+- Returning to main menu promotes navigation to the top page, so the original mobile launcher appears again.
+- No other gameplay/UI/audio systems intentionally changed.

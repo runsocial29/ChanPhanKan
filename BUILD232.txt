@@ -1,0 +1,11 @@
+Build 232 — Stage 5 actual runtime quiz Q3 fix
+Base: Build 231
+
+สาเหตุที่ Build 231 ไม่เปลี่ยนในเกม:
+- แบบทดสอบด่าน 5 ไม่ได้อ่านคำถามจาก data/learning-adventure.json
+- เกมใช้ตัวแปร stageExamQuestions ที่ฝังอยู่ใน episodes/05-taksin-camp/js/game.js โดยตรง
+
+แก้ไข:
+- เปลี่ยนเฉพาะ stageExamQuestions ข้อที่ 3 ใน game.js ตัวที่เกมใช้จริง
+- ข้อ 1 และข้อ 2 คงเดิม
+- ส่วนอื่นทั้งหมดของ Build 231 คงเดิม

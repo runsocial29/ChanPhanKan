@@ -1,0 +1,14 @@
+ChanPhanKan Build 198 — Stage 2 Remove Tree at Stair Photo Pin
+Base: Build 197
+Date: 2026-08-22
+
+Change:
+- Removed ONLY the tree at x=6, z=7, scale=0.95.
+- This is the tree directly beside/overlapping the stair photo marker (user-hill-stairs at x=5, z=8).
+
+Unchanged:
+- Stair photo marker position remains unchanged.
+- Cannon directions remain unchanged.
+- Fruit spawn/stair behavior remains unchanged.
+- All other trees remain unchanged.
+- Entrance screen and all other stages/systems remain unchanged.

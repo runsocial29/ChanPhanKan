@@ -1,0 +1,7 @@
+Build 301 — Stage Music Robust Start Fix
+- Based on Build 300.
+- Fixed stage 1-7 guitar background music start.
+- Audio volume is applied before play (no RAF-dependent silent fade).
+- Captures first pointer/touch/click/keyboard gesture before game handlers.
+- Explicitly binds mobile launch/game controls to unlock audio on iOS/Android.
+- Keeps all Build 300 UI/SFX/celebration/master-volume systems unchanged.

@@ -1,0 +1,13 @@
+Build 235 — Stage 6 Entry Fix
+Base: Build 234
+
+แก้บัคที่ทำให้เข้าด่าน 6 ไม่ได้:
+- Build 234 ส่ง argument ของ helper cyl ผิดตำแหน่งในโมเดลสิงห์ศิลา
+- เลข segments=12 ถูกส่งไปเป็น parent ทำให้ JavaScript error ระหว่างสร้างฉาก
+- Build 235 แก้ให้ส่ง THREE.Group ของสิงห์เป็น parent ตาม signature จริงของด่าน 6
+
+คงไว้:
+- สิงห์ศิลา 3D คู่
+- ฐานเสาธงใหม่
+- ตำแหน่ง/ระบบเดิมของ Build 233
+- ด่าน 1–5 โดยเฉพาะด่าน 5 Build 233 ไม่แก้

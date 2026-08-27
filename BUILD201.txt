@@ -1,0 +1,19 @@
+ChanPhanKan Build 201 — Stage 3 Khuk Khi Kai Real-Reference Model
+Base: Build 200
+Date: 2026-08-22
+
+Changed ONLY the Khuk Khi Kai building model in Stage 3:
+- Rebuilt proportions from the user's three real photographs.
+- Tall rectangular brick prison with nearly vertical walls and a flat/open-looking top silhouette.
+- Removed the old separate dark upper-storey appearance.
+- Added aged red-brown brick coloration, darker lower foundation, subtle upper weathering.
+- Added narrow vertical ventilation openings on lower and upper wall levels.
+- Added procedural horizontal brick-course details.
+- Kept the low opening at the base.
+- Collision footprint adjusted only to fit the revised model.
+
+Unchanged:
+- Stage 3 missions, knowledge, quiz, enemies, photo points, controls, UI, garden/path/sign systems.
+- Entrance screen remains locked.
+- Stage 2 remains exactly as approved in Build 200.
+- All other stages and systems unchanged.

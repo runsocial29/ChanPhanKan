@@ -1,0 +1,9 @@
+Build 215 — Stage 5 King Taksin final clean-up
+Base: Build 214
+
+Changed only King Taksin:
+- Removed all truly black/near-black pixels, including black area between the legs and stray black dots.
+- Kept face, body, bronze details, sword, tassel and sash fully opaque at original image intensity.
+- Same approved size and vertical height as Build 214.
+- Shifted further left to align visually with the monument base.
+- All other Stage 5 systems and all previously approved stages remain unchanged.

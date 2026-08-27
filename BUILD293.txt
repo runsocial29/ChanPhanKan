@@ -1,0 +1,7 @@
+Build 293 — Menu Theme Music
+- Added จันท์ผ่านกาล theme to entrance/student information page.
+- Starts after first user interaction for mobile/iPad browser compatibility.
+- Loops at 30% volume.
+- Music button toggles menu music and remembers preference.
+- Fades out before entering a stage.
+- No stage gameplay/HUD/question systems changed.

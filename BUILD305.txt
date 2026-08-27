@@ -1,0 +1,6 @@
+Build 305
+- Mobile only: preserve/re-enter fullscreen landscape across stage transitions 1→7; menu behavior unchanged.
+- Combat stages 1–5 and 7: final stage exam remains locked until 3 walking-fruit enemies are defeated, in addition to existing knowledge/photo requirements.
+- Photo summary counters are stage-local, count unique markers only, never exceed total, and totals match actual photo markers.
+- Stage 6 evidence initial counter corrected to 0/5.
+- All other systems retained from Build 304.

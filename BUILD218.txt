@@ -1,0 +1,12 @@
+Build 218 — Stage 5 FINAL King Taksin pivot/anchor alignment
+Base: Build 217
+
+Changed ONLY the statue placement logic:
+- Kept the exact same cleaned cutout image, size, opacity and vertical scale.
+- Detected the center of the small bronze base under the feet from the actual cutout image.
+- Created a dedicated anchor at the CENTER of the original square pedestal top.
+- Offset the image plane so the small bronze base center lands exactly on that anchor.
+- Billboard rotation now happens around the pedestal anchor instead of around the image center, so the long sword no longer shifts the statue off the pedestal when the camera moves.
+- No other Stage 5 or game systems changed.
+
+Detected anchor in image: x=822.5px, y=1270.0px of 1237x1271

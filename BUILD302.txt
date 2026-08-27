@@ -1,0 +1,4 @@
+Build 302 — Mobile-only fixes from Build 301
+1) Photo modal on mobile has vertical scrolling / visible side scrollbar and touch scrolling.
+2) After clearing a stage, Next Stage skips the repeated mobile launcher and enters the next stage directly.
+No unrelated systems changed.

@@ -1,0 +1,156 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>คุกขี้ไก่</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle,#15304a,#050b12);color:white;font-family:system-ui;text-align:center}.c{border:1px solid #dba83c;border-radius:24px;padding:35px;max-width:650px;background:#071522dd}h1{color:#ffd36b}a{display:inline-block;margin-top:20px;color:#111;background:#f0b638;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:bold}</style><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="จันท์ผ่านกาล">
+<meta name="mobile-web-app-capable" content="yes">
+
+<style id="b311-ios-standalone-style">
+#iosInstallButton311,#iosInstallHelp311{display:none}
+html.b311-ios-safari #iosInstallButton311{
+  display:block;width:100%;box-sizing:border-box;margin-top:9px;padding:12px 14px;
+  border:0;border-radius:12px;background:#111;color:#fff;font-weight:900;font-size:15px
+}
+html.b311-ios-safari #iosInstallHelp311{
+  margin-top:8px;padding:10px 11px;border-radius:10px;background:rgba(255,255,255,.09);
+  color:#fff;font-size:12px;line-height:1.5;text-align:left
+}
+html.b311-ios-safari:not(.b311-ios-standalone) #mobileLaunchButton{
+  display:none!important;
+}
+</style>
+
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#071b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="จันท์ผ่านกาล">
+</head>
+<body><div class="c"><div>ด่าน 3 • รัชกาลที่ 5</div><h1>คุกขี้ไก่</h1><p>โครงสร้างด่านเตรียมไว้แล้ว และจะพัฒนาต่อใน Build ถัดไป</p><a href="../../index.html?resumeMusic=1">กลับหน้าเลือกด่าน</a></div>
+<script id="b311-ios-standalone-helper">
+(function(){
+  const isiPhone=/iPhone|iPod/i.test(navigator.userAgent);
+  if(!isiPhone) return;
+
+  const standalone=(navigator.standalone===true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+
+  document.documentElement.classList.add("b311-ios-safari");
+  if(standalone) document.documentElement.classList.add("b311-ios-standalone");
+
+  const launch=document.getElementById("mobileLaunchButton");
+  const card=launch && launch.closest(".mobile-launch-card");
+
+  if(card && !document.getElementById("iosInstallButton311")){
+    const btn=document.createElement("button");
+    btn.id="iosInstallButton311";
+    btn.type="button";
+    btn.textContent=standalone ? "▶ เข้าเกมเต็มจอ iPhone" : " วิธีเปิดเต็มจอ iPhone";
+
+    const help=document.createElement("div");
+    help.id="iosInstallHelp311";
+    help.style.display="none";
+
+    card.insertBefore(btn, launch || card.firstChild);
+    if(launch) card.insertBefore(help, launch.nextSibling);
+    else card.appendChild(help);
+
+    btn.addEventListener("click",function(e){
+      e.preventDefault();
+      e.stopPropagation();
+
+      if(standalone){
+        help.style.display="none";
+        if(launch) launch.click();
+        return;
+      }
+
+      help.style.display="block";
+      help.innerHTML=
+        '<b>iPhone ต้องเพิ่มเกมไปยังหน้าจอโฮมก่อนจึงจะเปิดแบบเต็มพื้นที่ได้</b><br>'+
+        '1) แตะปุ่ม <b>แชร์</b> ของ Safari<br>'+
+        '2) เลือก <b>เพิ่มไปยังหน้าจอโฮม</b><br>'+
+        '3) เปิด “จันท์ผ่านกาล” จากไอคอนบนหน้าจอโฮม<br>'+
+        '4) จากนั้นกดปุ่ม “เข้าเกมเต็มจอ iPhone”';
+    },{passive:false});
+  }
+
+  // In iPhone standalone mode, force Back Menu to the actual root menu.
+  if(standalone){
+    document.addEventListener("click",function(e){
+      const a=e.target.closest && e.target.closest('a.back, a[href*="../../index.html"]');
+      if(!a) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const target=new URL("../../index.html?resumeMusic=1&iosStandalone=1", location.href).href;
+      location.assign(target);
+    },true);
+  }
+})();
+</script>
+
+
+
+<script id="b313-ios-standalone-backmenu-fix">
+(function(){
+  const isiPhone=/iPhone|iPod/i.test(navigator.userAgent);
+  if(!isiPhone) return;
+
+  const standalone=(navigator.standalone===true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  if(!standalone) return;
+
+  const rootUrl=new URL("../../index.html?resumeMusic=1&pwa=1&fromStandalone=1", location.href).href;
+
+  function isBackMenu(el){
+    if(!el || !el.closest) return null;
+    const a=el.closest("a,button");
+    if(!a) return null;
+    const txt=(a.textContent||"").trim();
+    const href=(a.getAttribute && a.getAttribute("href")) || "";
+    const cls=(a.className||"").toString();
+    if(
+      /กลับเมนู|เมนูหลัก/i.test(txt) ||
+      /\bback\b/i.test(cls) ||
+      /(?:^|\/)\.\.\/\.\.\/index\.html/i.test(href)
+    ) return a;
+    return null;
+  }
+
+  function goMenu313(ev){
+    const a=isBackMenu(ev && ev.target);
+    if(!a) return;
+    if(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    }
+    try{
+      // Replace current stage entry so iOS standalone does not keep a broken stage history entry.
+      location.replace(rootUrl);
+    }catch(_){
+      location.href=rootUrl;
+    }
+  }
+
+  function patchLinks(){
+    document.querySelectorAll('a.back, a[href*="../../index.html"], a[href*="../index.html"]').forEach(a=>{
+      const txt=(a.textContent||"").trim();
+      if(/กลับเมนู|เมนูหลัก/i.test(txt) || a.classList.contains("back")){
+        a.setAttribute("href",rootUrl);
+        a.setAttribute("target","_self");
+        a.removeAttribute("download");
+      }
+    });
+  }
+
+  patchLinks();
+  new MutationObserver(patchLinks).observe(document.documentElement,{subtree:true,childList:true});
+
+  // Capture both pointer/touch and click because some stage handlers suppress one or the other.
+  document.addEventListener("pointerdown",goMenu313,true);
+  document.addEventListener("touchend",goMenu313,{capture:true,passive:false});
+  document.addEventListener("click",goMenu313,true);
+})();
+</script>
+
+</body></html>

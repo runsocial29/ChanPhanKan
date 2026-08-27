@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#0d65c7">
+  <title>จันท์ผ่านกาล — Build 191</title>
+  <link rel="stylesheet" href="css/main.css">
+
+<style id="b306-tablet-mission-scroll-fix">
+@media (min-width: 768px) and (max-width: 1366px) and (pointer: coarse) {
+  .mission-modal .modal-body,
+  .mission-dialog .modal-body,
+  #missionModal .modal-body,
+  #missionPanel .modal-body,
+  .mission-content,
+  .mission-scroll {
+    max-height: 62vh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: auto;
+    touch-action: pan-y !important;
+  }
+  .mission-modal .modal-body::-webkit-scrollbar,
+  .mission-dialog .modal-body::-webkit-scrollbar,
+  #missionModal .modal-body::-webkit-scrollbar,
+  #missionPanel .modal-body::-webkit-scrollbar,
+  .mission-content::-webkit-scrollbar,
+  .mission-scroll::-webkit-scrollbar { width: 10px; }
+}
+</style>
+
+
+<style id="b306-stage6-mobile-only-fix">
+@media (max-width: 767px) and (pointer: coarse) {
+  /* Smaller stage-6 knowledge prompt only on phones */
+  #interactPrompt, .interact-prompt, #knowledgePrompt, .knowledge-prompt, .prompt-box {
+    max-width: 72vw !important;
+    width: auto !important;
+    padding: 8px 12px !important;
+    font-size: clamp(14px, 4vw, 20px) !important;
+    line-height: 1.2 !important;
+  }
+  /* Restore stage-6 run/jump controls if hidden by stage-specific mobile rules */
+  #runBtn, .run-btn, [data-action="run"],
+  #jumpBtn, .jump-btn, [data-action="jump"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+</style>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="จันท์ผ่านกาล">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#071b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="จันท์ผ่านกาล">
+<meta name="mobile-web-app-capable" content="yes">
+
+
+<style id="b312-pwa-install-style">
+#pwaInstallGuide312{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:2147483600;
+  background:rgba(2,12,22,.90);
+  backdrop-filter:blur(8px);
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  box-sizing:border-box;
+}
+html.b312-ios-safari:not(.b312-standalone) #pwaInstallGuide312.show{display:flex}
+#pwaInstallGuide312 .pwa312-card{
+  width:min(520px,94vw);
+  max-height:90dvh;
+  overflow:auto;
+  background:#071b2d;
+  color:#fff;
+  border:2px solid #d9a927;
+  border-radius:20px;
+  padding:18px;
+  box-sizing:border-box;
+  text-align:left;
+}
+#pwaInstallGuide312 h2{margin:0 0 8px;color:#ffe28a;font-size:24px;text-align:center}
+#pwaInstallGuide312 p{margin:6px 0;line-height:1.55}
+#pwaInstallGuide312 .step312{
+  margin:9px 0;
+  padding:10px 12px;
+  background:#0f2a42;
+  border-radius:12px;
+}
+#pwaInstallGuide312 .actions312{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:14px;
+}
+#pwaInstallGuide312 button{
+  min-height:44px;
+  border:0;
+  border-radius:12px;
+  font-weight:900;
+  font-size:15px;
+}
+#pwaInstallGuide312 .primary312{background:#e6ad29;color:#111}
+#pwaInstallGuide312 .secondary312{background:#20384c;color:#fff}
+#pwaInstallButton312{
+  display:none;
+  width:100%;
+  box-sizing:border-box;
+  margin-top:8px;
+  min-height:44px;
+  border:0;
+  border-radius:12px;
+  background:#111;
+  color:#fff;
+  font-weight:900;
+  font-size:15px;
+}
+html.b312-ios-safari:not(.b312-standalone) #pwaInstallButton312{display:block}
+</style>
+
+
+<style id="b317-main-menu-real-background">
+/* BUILD 317 — ONLY replace the main menu background with the user's real photo collage. */
+html, body{
+  background-image:
+    linear-gradient(rgba(3,18,31,.20), rgba(3,18,31,.28)),
+    url("assets/main-menu-real-photo-collage.jpg") !important;
+  background-size:cover !important;
+  background-position:center center !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+body::before{
+  background:transparent !important;
+}
+</style>
+
+</head>
+<body>
+  <audio id="menuMusic" src="assets/audio/chan-phan-kan-theme.mp3" preload="auto" autoplay loop playsinline></audio>
+  <main class="app">
+    <div class="sky" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="cloud cloud-a"></div>
+      <div class="cloud cloud-b"></div>
+      <div class="cloud cloud-c"></div>
+      <div class="voxel-ground"></div>
+      <div class="voxel-hill hill-left"></div>
+      <div class="voxel-hill hill-right"></div>
+      <div class="voxel-tree tree-a"></div>
+      <div class="voxel-tree tree-b"></div>
+      <div class="voxel-fort"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="top-actions">
+        <button id="musicBtn" class="round-btn" aria-label="เพลง">♫</button>
+        <div class="volume-control">
+          <button id="soundBtn" class="round-btn" aria-label="ปรับระดับเสียง" aria-expanded="false">🔊</button>
+          <div id="volumePopover" class="volume-popover hidden" role="group" aria-label="ระดับเสียงทั้งหมด">
+            <span class="volume-label">ระดับเสียง</span>
+            <input id="masterVolume" type="range" min="0" max="100" step="1" value="100" aria-label="ปรับระดับเสียงทั้งหมด">
+            <output id="volumeValue">100%</output>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="square-btn" data-open="howtoModal"><b>?</b><span>วิธีเล่น</span></button>
+        <button class="square-btn" data-open="settingsModal"><b>⚙</b><span>ตั้งค่า</span></button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img class="emblem" src="assets/images/school-emblem.png" alt="ตราโรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี">
+      <div class="school">โรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี</div>
+      <h1>จันท์ผ่านกาล</h1>
+      <div class="subtitle">ผจญภัยดินแดนประวัติศาสตร์ 3 มิติ</div>
+    </section>
+
+    <section class="dashboard">
+      <aside class="student-panel game-panel">
+        <div class="panel-heading">👤 ข้อมูลนักเรียน</div>
+
+        <div class="field-row">
+          <span class="field-icon">👦</span>
+          <label><span>ชื่อ</span><input id="firstName" maxlength="40" placeholder="กรอกชื่อ"></label>
+        </div>
+
+        <div class="field-row">
+          <span class="field-icon">👤</span>
+          <label><span>นามสกุล</span><input id="lastName" maxlength="50" placeholder="กรอกนามสกุล"></label>
+        </div>
+
+        <div class="field-row">
+          <span class="field-icon">123</span>
+          <label><span>เลขที่</span><input id="studentNumber" inputmode="numeric" maxlength="3" placeholder="กรอกเลขที่"></label>
+        </div>
+
+        <div class="field-row">
+          <span class="field-icon">🏫</span>
+          <label>
+            <span>ห้องเรียน</span>
+            <select id="studentRoom">
+              <option value="">เลือกห้อง</option>
+              <option>ม.3/1</option><option>ม.3/2</option><option>ม.3/3</option><option>ม.3/4</option><option>ม.3/5</option>
+              <option>ม.3/6</option><option>ม.3/7</option><option>ม.3/8</option><option>ม.3/9</option><option>ม.3/10</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="character-select">
+          <div class="character-label">เลือกตัวละคร</div>
+          <div class="character-options">
+            <button id="boyCharacter" type="button" class="character-option selected" data-gender="boy">
+              <div class="mini-character boy-preview" aria-hidden="true">
+                <span class="mini-hair"></span>
+                <span class="mini-head"><i class="eye eye-l"></i><i class="eye eye-r"></i></span>
+                <span class="mini-neck"></span>
+                <span class="mini-body"><i class="mini-badge">บ.จ.</i></span>
+                <span class="mini-arm mini-arm-l"></span><span class="mini-arm mini-arm-r"></span>
+                <span class="mini-bottom"></span>
+                <span class="mini-leg mini-leg-l"></span><span class="mini-leg mini-leg-r"></span>
+                <span class="mini-shoe mini-shoe-l"></span><span class="mini-shoe mini-shoe-r"></span>
+              </div>
+              <b>นักเรียนชาย</b>
+              <small>กางเกงสีน้ำตาล</small>
+            </button>
+
+            <button id="girlCharacter" type="button" class="character-option" data-gender="girl">
+              <div class="mini-character girl-preview" aria-hidden="true">
+                <span class="mini-hair-long"></span><span class="mini-hair"></span>
+                <span class="mini-head"><i class="eye eye-l"></i><i class="eye eye-r"></i></span>
+                <span class="mini-neck"></span>
+                <span class="mini-body"><i class="mini-badge">บ.จ.</i><i class="mini-bow"></i></span>
+                <span class="mini-arm mini-arm-l"></span><span class="mini-arm mini-arm-r"></span>
+                <span class="mini-skirt"></span>
+                <span class="mini-leg mini-leg-l"></span><span class="mini-leg mini-leg-r"></span>
+                <span class="mini-shoe mini-shoe-l"></span><span class="mini-shoe mini-shoe-r"></span>
+              </div>
+              <b>นักเรียนหญิง</b>
+              <small>กระโปรงสีน้ำเงิน</small>
+            </button>
+          </div>
+        </div>
+
+        <button id="saveStudentBtn" class="gold-btn full">💾 บันทึกข้อมูล</button>
+        <div id="studentMessage" class="small-note">ข้อมูลจะถูกบันทึกในเครื่องนี้</div>
+
+        <div class="student-avatar">
+          <div id="studentAvatarModel" class="student-avatar-model boy" aria-hidden="true">
+            <span class="avatar-hair"></span>
+            <span class="avatar-head"><i class="avatar-eye eye-l"></i><i class="avatar-eye eye-r"></i></span>
+            <span class="avatar-neck"></span>
+            <span class="avatar-body"><i>บ.จ.</i></span>
+            <span class="avatar-arm arm-l"></span><span class="avatar-arm arm-r"></span>
+            <span class="avatar-bottom"></span>
+            <span class="avatar-leg leg-l"></span><span class="avatar-leg leg-r"></span>
+            <span class="avatar-shoe shoe-l"></span><span class="avatar-shoe shoe-r"></span>
+          </div>
+          <p id="welcomeText">ยินดีต้อนรับนักสำรวจรุ่นเยาว์!</p>
+        </div>
+      </aside>
+
+      <section class="main-menu">
+        <button id="startBtn" class="menu-btn gold-menu">
+          <span class="menu-icon">▶</span>
+          <span><b>เริ่มเกม</b><small>ออกเดินทางสู่ด่านแรก</small></span>
+        </button>
+
+        <button id="continueBtn" class="menu-btn blue-menu">
+          <span class="menu-icon">📂</span>
+          <span><b>เล่นต่อ</b><small id="continueInfo">เล่นต่อจากความคืบหน้าเดิม</small></span>
+        </button>
+
+        <button id="chooseStageBtn" class="menu-btn blue-menu" data-open="stageModal">
+          <span class="menu-icon">🗺️</span>
+          <span><b>เลือกด่าน</b><small>เลือกด่านที่ต้องการเล่น</small></span>
+        </button>
+
+        <button id="resultsBtn" class="menu-btn blue-menu" data-open="resultsModal">
+          <span class="menu-icon">🏆</span>
+          <span><b>ผลการเรียน</b><small>ดูคะแนนและความสำเร็จ</small></span>
+        </button>
+
+        <div class="quick-nav">
+          <button data-open="journalModal">📔<span>สมุดบันทึก</span></button>
+          <button data-open="missionModal">🎖️<span>ภารกิจ</span></button>
+          <button data-open="resourceModal">💎<span>แหล่งเรียนรู้</span></button>
+          <button data-open="rewardModal">🎁<span>รางวัล</span></button>
+        </div>
+      </section>
+
+      <aside class="stage-panel game-panel">
+        <div class="stage-title">เลือกด่าน</div>
+        <div id="stageList" class="stage-list"></div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <section class="credit-block">
+        <div class="teacher-avatar">
+          <img src="assets/images/teacher-nirun-real.jpg" alt="ครูนิรันต์ คายเซ่า">
+        </div>
+        <div class="credit-copy">
+          <div class="credit-label">พัฒนาและจัดทำสื่อโดย</div>
+          <div class="credit-name">ครูนิรันต์ คายเซ่า</div>
+          <div class="credit-department">กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนาและวัฒนธรรม</div>
+          <div class="credit-school">โรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี</div>
+        </div>
+      </section>
+
+      <div class="footer-center">
+        <b>จันท์ผ่านกาล</b>
+        <span>เรียนรู้ประวัติศาสตร์ สนุกไปกับการผจญภัย</span>
+      </div>
+
+      <div class="build-block">
+        <div>Build 191</div>
+        <small>© 2026 ChanPhanKan Game</small>
+        <button id="fullscreenBtn" class="mini-btn" title="เต็มหน้าจอ">⛶</button>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <section id="stageModal" class="modal hidden">
+      <div class="modal-card wide">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">แผนที่ประวัติศาสตร์จันทบุรี</div>
+        <h2>เลือกด่าน</h2>
+        <div id="stageGrid" class="stage-grid"></div>
+      </div>
+    </section>
+
+    <section id="resultsModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">สรุปผลนักเรียน</div>
+        <h2>ผลการเรียน</h2>
+        <div id="resultContent" class="result-box"></div>
+      </div>
+    </section>
+
+    <section id="howtoModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">คู่มือนักสำรวจ</div>
+        <h2>วิธีเล่น</h2>
+        <div class="howto-grid">
+          <div><kbd>W A S D</kbd><p>เดินตัวละคร</p></div>
+          <div><kbd>ลากเมาส์</kbd><p>หมุนกล้อง</p></div>
+          <div><kbd>E</kbd><p>พูดคุย/โต้ตอบ</p></div>
+          <div><kbd>Shift</kbd><p>วิ่ง</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settingsModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">ตั้งค่าเกม</div>
+        <h2>การตั้งค่า</h2>
+        <label class="setting-row"><span>เสียงประกอบ</span><input id="soundToggle" type="checkbox" checked></label>
+        <label class="setting-row"><span>ลดภาพเคลื่อนไหว</span><input id="motionToggle" type="checkbox"></label>
+        <div class="setting-row background-setting">
+          <span><b>ฉากหลังหน้าเข้าเกม</b><small>เลือกภาพจากเครื่องของคุณได้</small></span>
+          <div class="background-actions">
+            <button id="backgroundUploadBtn" type="button" class="mini-action-btn">เลือกรูป</button>
+            <button id="backgroundResetBtn" type="button" class="mini-action-btn secondary">คืนค่าเดิม</button>
+            <input id="backgroundFileInput" type="file" accept="image/*" hidden>
+          </div>
+        </div>
+        <button id="settingsFullscreen" class="gold-btn full">เปิดเต็มหน้าจอ</button>
+      </div>
+    </section>
+
+    <section id="missionModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">เป้าหมายหลัก</div>
+        <h2>ภารกิจ</h2>
+        <ol class="mission-list">
+          <li>สำรวจสถานที่ทางประวัติศาสตร์ครบ 7 ด่าน</li>
+          <li>ค้นหาหลักฐานและตอบคำถามประจำด่าน</li>
+          <li>สะสมคะแนนและปลดล็อกด่านถัดไป</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="resourceModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">สาระการเรียนรู้</div>
+        <h2>แหล่งเรียนรู้</h2>
+        <div class="resource-list">
+          <div>รัชกาลที่ 3 — ค่ายเนินวง, ป้อมไพรีพินาศ</div>
+          <div>รัชกาลที่ 5 — คุกขี้ไก่, ตึกแดง, ค่ายตากสิน</div>
+          <div>รัชกาลที่ 6 — โรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี</div>
+          <div>รัชกาลที่ 7 — วังสวนบ้านแก้ว</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journalModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">บันทึกนักสำรวจ</div>
+        <h2>สมุดบันทึก</h2>
+        <p>ข้อมูล หลักฐาน และความรู้ที่ค้นพบในแต่ละด่านจะปรากฏที่นี่ใน Build ถัดไป</p>
+      </div>
+    </section>
+
+    <section id="rewardModal" class="modal hidden">
+      <div class="modal-card">
+        <button class="close-modal">×</button>
+        <div class="eyebrow">ความสำเร็จ</div>
+        <h2>รางวัล</h2>
+        <p>ผ่านด่านและตอบคำถามเพื่อรับตรานักสำรวจประวัติศาสตร์</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+
+<script id="b306-stage6-e-modal-guard">
+(function(){
+  function modalOpen(){
+    const sels=['#missionModal','.mission-modal','#missionPanel','.mission-dialog','.modal.show','.modal.open'];
+    return sels.some(s=>Array.from(document.querySelectorAll(s)).some(el=>{
+      const cs=getComputedStyle(el);
+      return cs.display!=='none' && cs.visibility!=='hidden' && cs.opacity!=='0';
+    }));
+  }
+  function isEControl(el){
+    return !!(el && el.closest && el.closest('#interactBtn,.interact-btn,#eBtn,.e-btn,[data-action="interact"]'));
+  }
+  ['pointerdown','touchstart','click'].forEach(type=>{
+    document.addEventListener(type,function(ev){
+      if(modalOpen() && isEControl(ev.target)){
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+      }
+    },true);
+  });
+})();
+</script>
+
+
+<script id="b312-pwa-install-helper">
+(function(){
+  const isiPhone=/iPhone|iPod/i.test(navigator.userAgent);
+  const standalone=(navigator.standalone===true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+
+  if(isiPhone){
+    document.documentElement.classList.add("b312-ios-safari");
+    if(standalone) document.documentElement.classList.add("b312-standalone");
+  }
+
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  }
+
+  if(!isiPhone || standalone) return;
+
+  const guide=document.getElementById("pwaInstallGuide312");
+  const close=document.getElementById("pwaGuideClose312");
+  const done=document.getElementById("pwaGuideDone312");
+
+  function openGuide(){
+    guide?.classList.add("show");
+    guide?.setAttribute("aria-hidden","false");
+  }
+  function closeGuide(){
+    guide?.classList.remove("show");
+    guide?.setAttribute("aria-hidden","true");
+  }
+
+  close?.addEventListener("click",closeGuide);
+  done?.addEventListener("click",closeGuide);
+
+  // Replace old iPhone helper buttons with one clear install button if present.
+  const old=document.getElementById("iosInstallButton311");
+  if(old){
+    old.textContent=" ติดตั้งเพื่อเล่นเต็มจอ";
+    old.onclick=function(e){e.preventDefault();e.stopPropagation();openGuide();};
+  } else {
+    const launch=document.getElementById("mobileLaunchButton");
+    const card=launch && launch.closest(".mobile-launch-card");
+    if(card){
+      const btn=document.createElement("button");
+      btn.id="pwaInstallButton312";
+      btn.type="button";
+      btn.textContent=" ติดตั้งเพื่อเล่นเต็มจอ";
+      btn.addEventListener("click",openGuide);
+      card.insertBefore(btn,launch||card.firstChild);
+    }
+  }
+})();
+</script>
+
+
+<script id="b312-root-standalone-helper">
+(function(){
+  const isiPhone=/iPhone|iPod/i.test(navigator.userAgent);
+  const standalone=(navigator.standalone===true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  if(isiPhone && standalone){
+    document.documentElement.classList.add("b312-ios-safari","b312-standalone");
+  }
+})();
+</script>
+
+
+<script id="b313-root-standalone-safety">
+(function(){
+  const isiPhone=/iPhone|iPod/i.test(navigator.userAgent);
+  if(!isiPhone) return;
+  const standalone=(navigator.standalone===true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  if(standalone){
+    document.documentElement.classList.add("b312-ios-safari","b312-standalone");
+  }
+})();
+</script>
+
+
+<script id="b315-menu-click-sfx">
+(function(){
+  const audio=new Audio("shared/sfx/interaction-click.mp3");
+  audio.preload="auto";
+
+  function playMenuClick(){
+    try{
+      audio.currentTime=0;
+      const p=audio.play();
+      if(p && p.catch) p.catch(()=>{});
+    }catch(_ ){}
+  }
+
+  document.addEventListener("click",function(e){
+    const el=e.target && e.target.closest
+      ? e.target.closest("button, a, [role='button'], input[type='button'], input[type='submit']")
+      : null;
+    if(!el) return;
+    if(el.disabled || el.getAttribute("aria-disabled")==="true") return;
+    playMenuClick();
+  },true);
+})();
+</script>
+
+</body>
+</html>

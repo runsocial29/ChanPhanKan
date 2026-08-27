@@ -1,0 +1,1061 @@
+*{box-sizing:border-box}html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;font-family:Tahoma,system-ui;background:#07131c;color:#fff;touch-action:none}canvas{display:block}#hud{position:fixed;inset:14px 14px auto;z-index:10;display:flex;gap:12px;align-items:flex-start;pointer-events:none}.back,.mission,.stats{background:linear-gradient(180deg,#0b2638ed,#061925ed);border:1px solid #d6a93d;border-radius:16px;box-shadow:0 8px 25px #0007}.back{padding:10px 15px;color:#fff;text-decoration:none;pointer-events:auto}.mission{padding:11px 18px;min-width:390px}.mission b{color:#ffd76c;display:block}.mission span{font-size:14px}.progress{height:6px;background:#ffffff18;border-radius:9px;margin-top:8px;overflow:hidden}.progress i{display:block;height:100%;width:25%;background:#e3b646;box-shadow:0 0 10px #e3b646}.stats{margin-left:auto;padding:10px 14px;display:flex;gap:14px}.stats strong{color:#74f0b0}#era{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:7;background:#533b25bb;border:1px solid #d6a93d;color:#ffe6a4;border-radius:20px;padding:6px 14px;font-size:12px;letter-spacing:.4px}#tip{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:8;background:#06131ddd;border:1px solid #d6a93d;padding:9px 18px;border-radius:13px;font-size:13px}#toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,15px);z-index:50;background:#071b2bf2;border:1px solid #d6a93d;border-radius:14px;padding:10px 16px;opacity:0;transition:.25s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}#intro,#modal,#finale{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#02070bd9;backdrop-filter:blur(8px)}.portal{position:absolute;width:410px;height:410px;border:7px double #e4b843;border-radius:50%;box-shadow:0 0 45px #55d7ff,0 0 120px #e4b843;animation:pulse 2s infinite}.portal:after,.portal:before{content:"";position:absolute;inset:28px;border:2px dashed #8ceaff;border-radius:50%;animation:spin 8s linear infinite}.portal:before{inset:65px;animation-direction:reverse}@keyframes pulse{50%{transform:scale(1.05);opacity:.7}}@keyframes spin{to{transform:rotate(360deg)}}#timeflash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:100}#timeflash.go{animation:flash 1.5s}@keyframes flash{15%{opacity:1}55%{opacity:.1}100%{opacity:0}}.introcard,.card,.finalcard{position:relative;width:min(690px,90vw);background:linear-gradient(160deg,#0b2b43f5,#071725f7);border:2px solid #d6a93d;border-radius:24px;padding:30px;text-align:center;box-shadow:0 20px 70px #000;z-index:2}.introcard h1{font-size:44px;margin:10px}.introcard em{font-style:normal;color:#ffd66b}.timeline{display:flex;justify-content:center;gap:20px;align-items:center;color:#9cecff;font-weight:700}.timeline b{color:#ffd66b;font-size:25px}.introcard button,.answer,.finalcard button{border:1px solid #f4c34d;background:linear-gradient(#f0bd4e,#cc8d1d);color:#10202b;border-radius:12px;padding:12px 20px;font-weight:800;cursor:pointer}.hidden{display:none!important}.card{text-align:left}.card h2{color:#ffd76c;margin:6px 0}.card img{width:100%;max-height:300px;object-fit:contain;background:#06121b;border-radius:12px;border:1px solid #a98539}.year{color:#71d9ff;font-weight:bold}#close{position:absolute;right:14px;top:10px;border:0;background:none;color:#fff;font-size:30px;cursor:pointer}.answer{display:block;width:100%;margin:8px 0;text-align:left}.answer:hover{filter:brightness(1.15)}.answer.wrong{background:#6c3131;color:#fff;border-color:#b44}.seal{margin:auto;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:#2f9d65;border:5px solid #e7c45e;font-size:42px}.finalcard h1{color:#ffe080}.finalscore{font-size:28px;color:#ffe080;font-weight:bold;margin:18px}.restored .finalcard{animation:rise .7s ease-out}@keyframes rise{from{transform:translateY(30px) scale(.96);opacity:0}}#mobile{display:none}
+@media(max-width:900px),(pointer:coarse){#hud{inset:7px 7px auto;gap:5px}.mission{min-width:0;max-width:46vw;font-size:11px;padding:7px 9px}.mission span{font-size:10px}.stats{font-size:10px;gap:6px;padding:7px}.back{font-size:10px;padding:7px}#era{top:62px;font-size:9px;white-space:nowrap}#tip{display:none}#mobile{display:block;position:fixed;inset:0;z-index:12;pointer-events:none}#joy{position:absolute;left:22px;bottom:24px;width:112px;height:112px;border:2px solid #d6a93d;border-radius:50%;background:#0b2035aa;pointer-events:auto;box-shadow:0 6px 22px #0007}#joy i{position:absolute;width:50px;height:50px;border-radius:50%;background:#4bb7ff;border:2px solid #fff;left:29px;top:29px}#eBtn{position:absolute;right:26px;bottom:28px;width:80px;height:80px;border-radius:50%;border:2px solid #d6a93d;background:#102b46e8;color:#ffd76c;font-size:28px;font-weight:bold;pointer-events:auto}#eBtn small{display:block;font-size:9px;color:#fff}.introcard{padding:18px}.introcard h1{font-size:29px}.introcard p{font-size:12px}.portal{width:300px;height:300px}.card{max-height:92vh;overflow:auto;padding:18px}.card img{max-height:200px}.finalcard{padding:20px}.finalcard h1{font-size:25px}}
+
+/* Build 115 movement input status */
+#inputDebug122{
+ position:fixed;left:50%;bottom:54px;transform:translateX(-50%);
+ z-index:999;color:#dcecff;background:rgba(7,25,38,.78);
+ border:1px solid rgba(220,170,40,.8);border-radius:12px;
+ padding:6px 12px;font:700 11px system-ui,sans-serif;pointer-events:none;
+ opacity:.55;transition:.15s
+}
+#inputDebug122.active{opacity:1;box-shadow:0 0 18px rgba(255,210,80,.28)}
+
+
+/* Build 124 — visual tone fix: reduce glare without dark overlay */
+canvas{
+  filter: brightness(.96) saturate(.92) contrast(.97);
+}
+
+
+/* =========================================================
+   BUILD 181 — Stage 6 mobile/tablet standard
+   Keeps approved school/statue/sign model untouched.
+   ========================================================= */
+.mobile-launch-gate{
+ position:fixed;inset:0;z-index:30000;display:grid;place-items:center;padding:18px;
+ background:linear-gradient(180deg,rgba(4,16,28,.97),rgba(7,31,50,.985));color:white
+}
+.mobile-launch-gate.hidden{display:none!important}
+.mobile-launch-card{
+ width:min(92vw,500px);padding:24px 20px;text-align:center;border-radius:22px;
+ border:2px solid #d6a93d;background:#071c2e;box-shadow:0 24px 80px #0009
+}
+.mobile-launch-icon{font-size:46px}
+.mobile-launch-card h2{color:#ffe08b;margin:5px 0 8px}
+.mobile-launch-card p{color:#d7e7f2}
+.mobile-launch-card small{display:block;color:#9fb7c8;margin-top:11px}
+#mobileLaunchButton{
+ width:100%;min-height:60px;border:0;border-radius:15px;
+ background:linear-gradient(#f5cf58,#b77a10);font-size:17px;font-weight:900;color:#211703
+}
+
+/* Hide E while student is reading evidence / answering its quiz */
+body.stage6-modal-open181 #eBtn{display:none!important}
+
+@media (pointer:coarse) and (orientation:landscape){
+  #mobile{display:block!important}
+  #joy{left:18px!important;bottom:18px!important}
+  #eBtn{right:22px!important;bottom:22px!important}
+  .back{position:fixed!important;top:10px!important;right:12px!important;left:auto!important;z-index:40!important}
+}
+
+/* PHONE: shrink information HUD only; keep joy/E control size unchanged */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){
+  #hud{inset:5px 5px auto!important;gap:4px!important}
+  .mission{
+    max-width:36vw!important;padding:5px 7px!important;font-size:9px!important;border-radius:9px!important
+  }
+  .mission span{font-size:8px!important}
+  .stats{font-size:8px!important;gap:4px!important;padding:5px 6px!important;border-radius:9px!important}
+  .back{font-size:8px!important;padding:5px 6px!important}
+  #era{top:48px!important;font-size:7px!important}
+  #inputDebug122{display:none!important}
+  .card{
+    width:min(94vw,620px)!important;max-height:92vh!important;padding:10px!important;
+    font-size:10px!important
+  }
+  .card h2{font-size:16px!important;margin:4px 0!important}
+  .card img{max-height:120px!important}
+  .card p{font-size:9px!important;line-height:1.35!important}
+  #quiz{font-size:9px!important}
+  #quiz .answer{padding:6px!important;font-size:9px!important;min-height:32px!important}
+}
+
+
+/* =========================================================
+   BUILD 182 — PHONE ENTRY + READING FIT
+   Phone only. Tablet layout is intentionally untouched.
+   ========================================================= */
+
+/* Fullscreen launcher must always fit before entering a stage */
+@media (pointer:coarse) and (max-width:600px){
+  .mobile-launch-gate{
+    padding:8px !important;
+    overflow:auto !important;
+    align-items:center !important;
+  }
+  .mobile-launch-card{
+    width:min(94vw,430px) !important;
+    max-height:92vh !important;
+    overflow:auto !important;
+    padding:12px 14px !important;
+    border-radius:16px !important;
+  }
+  .mobile-launch-icon{font-size:30px !important;margin:0 !important}
+  .mobile-launch-card h2{font-size:18px !important;margin:2px 0 4px !important}
+  .mobile-launch-card p{font-size:11px !important;line-height:1.3 !important;margin:0 0 8px !important}
+  .mobile-launch-card small{font-size:9px !important;line-height:1.25 !important;margin-top:6px !important}
+  .mobile-launch-button,#mobileLaunchButton{
+    min-height:42px !important;
+    padding:7px 10px !important;
+    font-size:13px !important;
+    border-radius:11px !important;
+  }
+}
+
+/* Stage introduction after fullscreen: compact enough to expose ENTER button */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){
+  #intro.overlay,.overlay#intro{
+    overflow:auto !important;
+    padding:5px !important;
+    align-items:flex-start !important;
+  }
+  .intro-card,.introcard{
+    width:min(92vw,760px) !important;
+    max-height:94vh !important;
+    overflow:auto !important;
+    padding:9px 14px !important;
+    border-radius:14px !important;
+    margin:auto !important;
+  }
+  .intro-card .kicker,.introcard small{font-size:9px !important}
+  .intro-card h1,.introcard h1{font-size:25px !important;margin:3px 0 5px !important;line-height:1.05 !important}
+  .intro-card p,.introcard p{font-size:10px !important;line-height:1.3 !important;margin:4px auto 7px !important}
+  .control-hints{gap:5px !important;margin:6px 0 !important}
+  .control-hints span{padding:5px 7px !important;font-size:9px !important;min-height:0 !important}
+  #enterGame,#start{
+    min-height:36px !important;
+    padding:7px 16px !important;
+    font-size:12px !important;
+    margin-top:5px !important;
+  }
+
+  /* Knowledge book: one compact page, with Next/Finish always reachable */
+  #bookModal{
+    overflow:auto !important;
+    padding:4px !important;
+    align-items:flex-start !important;
+  }
+  .book-shell{
+    width:min(96vw,760px) !important;
+    height:auto !important;
+    max-height:94vh !important;
+    overflow:auto !important;
+    padding:7px !important;
+    border-width:2px !important;
+    border-radius:12px !important;
+    margin:auto !important;
+  }
+  .book-topbar{font-size:8px !important;padding:0 28px 4px 2px !important}
+  .open-book{
+    display:block !important;
+    min-height:0 !important;
+  }
+  .book-page{
+    padding:8px 11px !important;
+    min-height:0 !important;
+    border-radius:8px !important;
+  }
+  .book-right{display:none !important}
+  .book-left{border-radius:8px !important}
+  .book-emblem{font-size:7px !important;letter-spacing:1px !important}
+  .book-page h2{font-size:16px !important;margin:3px 0 !important}
+  .book-divider{margin-bottom:5px !important}
+  .book-page p{font-size:9px !important;line-height:1.35 !important;margin:4px 0 !important}
+  .book-illustration{height:64px !important}
+  .mini-fort{transform:scale(.45) !important;transform-origin:center center !important}
+  .book-fact-title{font-size:11px !important;margin-top:3px !important}
+  .book-read-status{font-size:8px !important;margin-top:5px !important;padding:4px !important}
+  .book-controls{
+    position:sticky !important;
+    bottom:0 !important;
+    z-index:5 !important;
+    margin-top:5px !important;
+    padding-top:4px !important;
+    gap:6px !important;
+    background:linear-gradient(180deg,transparent,#38240f 30%) !important;
+  }
+  .book-controls button{
+    min-height:32px !important;
+    padding:5px 10px !important;
+    font-size:10px !important;
+  }
+}
+
+
+/* =========================================================
+   BUILD 183 — STAGE 6 PHONE HUD NO-OVERLAP
+   Three.js stage; models/assets untouched.
+   ========================================================= */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){
+  #hud{
+    inset:5px 5px auto !important;
+    gap:4px !important;
+  }
+  .mission{
+    max-width:35vw !important;
+    padding:5px 7px !important;
+    font-size:9px !important;
+  }
+  .stats{
+    position:fixed !important;
+    top:6px !important;
+    right:6px !important;
+    padding:5px 6px !important;
+    font-size:8px !important;
+  }
+  .back{
+    position:fixed !important;
+    top:6px !important;
+    right:108px !important;
+    font-size:8px !important;
+    padding:5px 7px !important;
+  }
+  #era{
+    top:46px !important;
+    left:50% !important;
+    transform:translateX(-50%) !important;
+    font-size:7px !important;
+  }
+  #joy{
+    left:14px !important;
+    bottom:14px !important;
+  }
+  #eBtn{
+    right:20px !important;
+    bottom:20px !important;
+  }
+}
+
+
+/* BUILD 188 — STAGE 6 MOBILE COMPLETION NOTICE */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:560px){
+  #finale{padding:4px!important;overflow:auto!important}
+  #finale .card{
+    box-sizing:border-box!important;
+    width:min(500px,78vw)!important;
+    max-height:92dvh!important;
+    overflow:auto!important;
+    padding:10px 14px!important;
+    border-radius:14px!important;
+  }
+  #finale h2{font-size:16px!important;line-height:1.15!important;margin:3px 0!important}
+  #finale p{font-size:9px!important;line-height:1.25!important;margin:3px 0!important}
+  #finale button{min-height:28px!important;padding:5px 8px!important;font-size:9px!important}
+}
+
+.teacher-photo265{overflow:hidden!important;padding:0!important}.teacher-photo265 img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center 34%!important}
+
+/* Build 267 — Stage 6 Teacher Mission Modal */
+.teacherMission267{position:fixed;inset:0;z-index:9999;background:rgba(0,10,18,.78);display:flex;align-items:center;justify-content:center;padding:10px}
+.teacherMission267.hidden{display:none}
+.teacherMissionCard267{width:min(760px,94vw);max-height:92dvh;background:#081b2d;border:1px solid #d9a927;border-radius:18px;padding:14px;display:flex;flex-direction:column;box-sizing:border-box}
+.teacherMissionHead267{display:flex;align-items:center;gap:12px;margin-bottom:8px}.teacherMissionHead267 img{width:72px;height:72px;border-radius:12px;object-fit:cover;object-position:center 34%}.teacherMissionHead267 b{display:block;color:#ffe28a;font-size:20px}.teacherMissionHead267 span{font-size:12px;color:#bcd4e8}
+.teacherMissionBody267{overflow-y:auto;-webkit-overflow-scrolling:touch;max-height:calc(92dvh - 155px);padding-right:6px;text-align:left;color:white;line-height:1.5}
+.teacherMissionActions267{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.teacherMissionActions267 button{min-height:40px;border-radius:10px;border:0;font-weight:800}.teacherMissionAccept267,#teacherMissionAccept267{background:#e8ad25;color:#101820}#teacherMissionClose267{background:#26384a;color:white}
+.teacherMissionBody267 .teacher-mission264{font-size:15px}.teacherMissionBody267 .mission-intro264,.teacherMissionBody267 .mission-item264,.teacherMissionBody267 .mission-tip264{padding:9px 11px;margin-bottom:7px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11)}.teacherMissionBody267 .mission-item264 b{display:block;color:#ffe28a;margin-bottom:3px}.teacherMissionBody267 .mission-item264 span{display:block}.teacherMissionBody267 .mission-tip264{background:rgba(255,207,74,.12)}.teacherMissionBody267 .mission-ready264{text-align:center;font-weight:700;margin:10px 0 2px}
+@media(max-width:700px){.teacherMission267{padding:4px;align-items:flex-start}.teacherMissionCard267{width:98vw;max-height:96dvh;margin-top:2dvh;padding:9px}.teacherMissionHead267 img{width:52px;height:52px}.teacherMissionHead267 b{font-size:16px}.teacherMissionBody267{max-height:calc(96dvh - 125px)}.teacherMissionBody267 .teacher-mission264{font-size:13px}}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){.teacherMissionCard267{width:96vw;max-height:96dvh;padding:8px}.teacherMissionHead267 img{width:44px;height:44px}.teacherMissionBody267{max-height:calc(96dvh - 105px)}.teacherMissionBody267 .teacher-mission264{font-size:12px}.teacherMissionBody267 .mission-item264{padding:6px 8px;margin-bottom:4px}}
+
+
+/* =========================================================
+   BUILD 269 — STAGE 6 KNOWLEDGE PIN 1
+   Professional responsive reading modal
+   ========================================================= */
+.knowledgePin1Modal269{
+  position:fixed;inset:0;z-index:10020;
+  display:flex;align-items:center;justify-content:center;
+  padding:14px;background:rgba(3,13,23,.84);
+  backdrop-filter:blur(5px);
+}
+.knowledgePin1Modal269.hidden{display:none!important}
+.knowledgePin1Card269{
+  width:min(980px,96vw);max-height:94dvh;box-sizing:border-box;
+  display:flex;flex-direction:column;overflow:hidden;
+  padding:18px;border-radius:20px;
+  background:linear-gradient(145deg,#071b2d,#0c2a43);
+  border:1px solid rgba(231,178,57,.78);
+  box-shadow:0 22px 70px rgba(0,0,0,.58);
+  color:#f7fbff;
+}
+.knowledgePin1Top269{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.knowledgePin1Top269 small{color:#9fc5e8;font-weight:700}
+.knowledgePin1Top269 h2{margin:3px 0 0;color:#ffe28a;font-size:25px;line-height:1.25}
+.knowledgePin1Close269{
+  width:42px;height:42px;flex:0 0 42px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.2);background:#162c3d;color:white;
+  font-size:25px;cursor:pointer
+}
+.knowledgePin1Progress269{display:flex;align-items:center;gap:10px;margin:11px 0 9px;font-size:12px;color:#cfe4f5}
+.knowledgePin1Progress269>div{height:7px;flex:1;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.knowledgePin1Progress269 i{display:block;height:100%;width:20%;background:#e8b334;border-radius:999px;transition:width .2s ease}
+.knowledgePin1Content269{
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;padding:5px 5px 8px;
+}
+.knowledgePage269{display:grid;grid-template-columns:minmax(300px,44%) 1fr;gap:20px;align-items:start}
+.knowledgeImageWrap269{
+  background:#04131f;border:1px solid rgba(255,255,255,.13);
+  padding:8px;border-radius:14px;position:sticky;top:2px
+}
+.knowledgeImageWrap269 img{
+  width:100%;max-height:54dvh;object-fit:contain;display:block;border-radius:9px;background:#fff
+}
+.knowledgeCaption269{font-size:11px;line-height:1.45;color:#b9d0e2;margin-top:7px}
+.knowledgeText269{font-size:15px;line-height:1.68;text-align:left}
+.knowledgeText269 h3{font-size:20px;color:#ffe28a;margin:0 0 9px;line-height:1.3}
+.knowledgeText269 p{margin:0 0 11px}
+.knowledgeHighlight269{
+  margin:12px 0;padding:11px 13px;border-radius:11px;
+  background:rgba(232,179,52,.12);border:1px solid rgba(232,179,52,.35);
+  font-weight:700;color:#fff4c5
+}
+.knowledgeTimeline269{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  margin:13px 0;padding:11px;border-radius:11px;background:rgba(255,255,255,.055)
+}
+.knowledgeTimeline269 span{padding:6px 9px;border-radius:8px;background:#102f48;font-weight:800;color:#d8ecfb}
+.knowledgeTimeline269 b{color:#e8b334}
+.knowledgePin1Actions269{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.knowledgePin1Actions269 button{
+  min-height:42px;border-radius:11px;border:0;font-weight:800;font-size:14px;cursor:pointer
+}
+.knowledgePin1Primary269{background:#e6ad29;color:#111a22}
+.knowledgePin1Secondary269{background:#20384c;color:#f5fbff}
+.knowledgePin1Actions269 button:disabled{opacity:.38;cursor:default}
+.knowledgePin1Quiz269{
+  flex:1;min-height:0;overflow-y:auto;padding:10px 4px;text-align:left
+}
+.knowledgePin1Quiz269 h3{color:#ffe28a;margin:0 0 8px}
+.knowledgePin1Quiz269 p{line-height:1.55}
+.knowledgePin1Quiz269 .kq269{
+  display:block;width:100%;text-align:left;padding:11px 12px;margin:7px 0;
+  border-radius:10px;border:1px solid rgba(255,255,255,.16);
+  background:#112b40;color:white;font-size:14px;cursor:pointer
+}
+.knowledgePin1Quiz269 .kq269.correct{background:#17683e;border-color:#6ee0a2}
+.knowledgePin1Quiz269 .kq269.wrong{background:#6f2d31;border-color:#ef8c91}
+.knowledgePin1Feedback269{margin-top:8px;padding:9px 11px;border-radius:9px;background:rgba(255,255,255,.06);line-height:1.5}
+
+/* Tablet */
+@media(max-width:1024px){
+  .knowledgePin1Card269{width:96vw;max-height:94dvh;padding:14px}
+  .knowledgePin1Top269 h2{font-size:21px}
+  .knowledgePage269{grid-template-columns:40% 1fr;gap:14px}
+  .knowledgeText269{font-size:14px;line-height:1.6}
+}
+
+/* Mobile portrait */
+@media(max-width:700px){
+  .knowledgePin1Modal269{padding:5px;align-items:flex-start}
+  .knowledgePin1Card269{
+    width:98vw;max-width:98vw;max-height:97dvh;margin-top:1.5dvh;
+    padding:10px;border-radius:14px
+  }
+  .knowledgePin1Top269 h2{font-size:17px}
+  .knowledgePin1Top269 small{font-size:10px}
+  .knowledgePin1Close269{width:36px;height:36px;flex-basis:36px;font-size:21px}
+  .knowledgePage269{display:block}
+  .knowledgeImageWrap269{position:static;margin-bottom:10px}
+  .knowledgeImageWrap269 img{max-height:34dvh}
+  .knowledgeText269{font-size:13px;line-height:1.55}
+  .knowledgeText269 h3{font-size:16px}
+  .knowledgeCaption269{font-size:10px}
+  .knowledgePin1Actions269 button{font-size:12px;min-height:38px}
+}
+
+/* Phone / tablet landscape: keep readable and scroll instead of shrinking excessively */
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+  .knowledgePin1Modal269{padding:4px;align-items:flex-start}
+  .knowledgePin1Card269{
+    width:97vw;max-width:1000px;max-height:97dvh;margin-top:1dvh;padding:8px 10px
+  }
+  .knowledgePin1Top269 h2{font-size:16px}
+  .knowledgePin1Top269 small{font-size:9px}
+  .knowledgePin1Progress269{margin:5px 0;font-size:9px}
+  .knowledgePage269{grid-template-columns:34% 1fr;gap:11px}
+  .knowledgeImageWrap269 img{max-height:55dvh}
+  .knowledgeText269{font-size:11px;line-height:1.48}
+  .knowledgeText269 h3{font-size:14px;margin-bottom:5px}
+  .knowledgeText269 p{margin-bottom:7px}
+  .knowledgeHighlight269,.knowledgeTimeline269{margin:7px 0;padding:7px}
+  .knowledgeCaption269{font-size:8px}
+  .knowledgePin1Actions269{margin-top:5px}
+  .knowledgePin1Actions269 button{min-height:30px;font-size:10px}
+}
+
+
+/* Build 270 — Stage 6 completion navigation */
+#finale .finalcard #nextStage270_6{
+  display:block;width:100%;box-sizing:border-box;
+  margin-top:12px;padding:12px 16px;border:0;border-radius:12px;
+  background:#e8b12e;color:#111923;font-weight:900;cursor:pointer
+}
+#finale .finalcard #finalClose{
+  display:block;width:100%;box-sizing:border-box;
+  margin-top:8px
+}
+@media(max-width:700px){
+  #finale .finalcard #nextStage270_6,
+  #finale .finalcard #finalClose{min-height:40px;font-size:12px}
+}
+
+
+/* Build 275 — Stage 6 knowledge pin interaction prompt */
+.knowledge-e-prompt275{
+  position:fixed;
+  left:50%;
+  bottom:92px;
+  transform:translateX(-50%);
+  z-index:85;
+  padding:11px 20px;
+  border:2px solid #e8b12e;
+  border-radius:14px;
+  background:rgba(6,20,31,.94);
+  color:#fff;
+  font-weight:800;
+  font-size:17px;
+  line-height:1.25;
+  text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+  pointer-events:none;
+  white-space:nowrap;
+}
+.knowledge-e-prompt275 b{
+  display:inline-block;
+  min-width:25px;
+  margin:0 3px;
+  padding:2px 6px;
+  border-radius:6px;
+  background:#e8b12e;
+  color:#07131d;
+}
+.knowledge-e-prompt275.hidden{display:none!important}
+@media(max-width:700px){
+  .knowledge-e-prompt275{
+    bottom:78px;
+    max-width:82vw;
+    box-sizing:border-box;
+    white-space:normal;
+    padding:9px 14px;
+    font-size:14px;
+  }
+}
+
+
+/* Build 276 — emphasize the existing Stage 6 instruction bar near knowledge pins */
+#tip.knowledge-near276{
+  background:rgba(7,28,44,.96)!important;
+  color:#fff7c2!important;
+  border:2px solid #e8b12e!important;
+  border-radius:11px!important;
+  padding:9px 14px!important;
+  font-weight:900!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.32)!important;
+}
+
+
+/* BUILD 277 — harden Stage 6 E prompt visibility */
+#knowledgeEPrompt275.knowledge-e-prompt275{
+  display:block;
+  position:fixed!important;
+  left:50%!important;
+  top:auto!important;
+  bottom:120px!important;
+  transform:translateX(-50%)!important;
+  z-index:2147483000!important;
+  min-width:290px;
+  max-width:min(86vw,680px);
+  padding:13px 22px!important;
+  border:3px solid #ffd34e!important;
+  border-radius:14px!important;
+  background:rgba(2,18,31,.97)!important;
+  color:#fff!important;
+  font-size:18px!important;
+  font-weight:900!important;
+  line-height:1.4!important;
+  text-align:center!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.55)!important;
+  pointer-events:none!important;
+}
+#knowledgeEPrompt275.hidden{display:none!important}
+#tip.knowledge-near277{
+  background:rgba(2,18,31,.96)!important;
+  color:#fff3b0!important;
+  border:2px solid #ffd34e!important;
+  font-weight:900!important;
+}
+@media(max-width:700px){
+  #knowledgeEPrompt275.knowledge-e-prompt275{
+    bottom:96px!important;
+    min-width:0;
+    width:84vw;
+    padding:10px 12px!important;
+    font-size:14px!important;
+  }
+}
+
+/* Build 281 — สิงห์ศิลาคู่ฟ้าเหลือง photo-only viewer */
+.singhaPhotoModal281{position:fixed;inset:0;z-index:12000;background:rgba(3,12,20,.88);display:flex;align-items:center;justify-content:center;padding:18px}
+.singhaPhotoModal281.hidden{display:none!important}
+.singhaPhotoCard281{position:relative;width:min(920px,96vw);max-height:94vh;overflow:auto;background:#081d30;border:2px solid #d9a928;border-radius:22px;padding:18px;color:#fff;box-shadow:0 22px 70px rgba(0,0,0,.55)}
+.singhaPhotoHead281{padding:0 48px 10px 2px}.singhaPhotoHead281 h2{margin:2px 0 3px;font-size:clamp(22px,3.2vw,34px);color:#ffd96a}
+.singhaPhotoKicker281{font-weight:800;color:#8ed8ff;font-size:clamp(14px,2vw,18px)}.singhaPhotoCount281{opacity:.8;font-size:14px}
+.singhaPhotoClose281{position:absolute;right:14px;top:14px;width:42px;height:42px;border:0;border-radius:12px;background:#17364f;color:#fff;font-size:20px;font-weight:900}
+.singhaPhotoViewport281{height:min(58vh,600px);background:#02070b;border-radius:15px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.singhaPhotoViewport281 img{width:100%;height:100%;object-fit:contain;display:block}
+.singhaPhotoCaption281{padding:12px 4px 5px;line-height:1.55;font-size:clamp(15px,2vw,19px);text-align:center}
+.singhaPhotoNav281{display:flex;gap:10px;justify-content:center;padding-top:10px}.singhaPhotoNav281 button{min-height:46px;padding:10px 18px;border:1px solid #d9a928;border-radius:12px;background:#102c44;color:#fff;font-weight:800;font-size:16px}
+@media(max-width:600px){.singhaPhotoModal281{padding:7px}.singhaPhotoCard281{width:98vw;max-height:97vh;padding:12px;border-radius:16px}.singhaPhotoViewport281{height:56vh}.singhaPhotoNav281 button{flex:1;padding:9px 7px;font-size:14px}}
+
+/* Build 288 — Stage 6 two-question passage test */
+.stage6GateQuiz288{position:fixed;inset:0;z-index:14000;background:rgba(3,12,22,.9);display:flex;align-items:center;justify-content:center;padding:16px}
+.stage6GateQuiz288.hidden{display:none!important}
+.stage6GateCard288{position:relative;width:min(760px,96vw);max-height:94vh;overflow:auto;background:linear-gradient(180deg,#0c2940,#071a2a);border:2px solid #e5b83f;border-radius:22px;padding:22px;color:#fff;box-shadow:0 24px 80px rgba(0,0,0,.58)}
+.stage6GateClose288{position:absolute;right:13px;top:13px;width:42px;height:42px;border:0;border-radius:12px;background:#173c58;color:#fff;font-size:27px;font-weight:900}
+.stage6GateKicker288{font-weight:900;color:#8edaff;font-size:clamp(14px,2vw,18px);padding-right:48px}
+.stage6GateCard288 h2{margin:5px 48px 12px 0;color:#ffd768;font-size:clamp(21px,3vw,30px)}
+.stage6GateProgress288{display:flex;align-items:center;gap:12px;margin:10px 0 18px;font-weight:800}
+.stage6GateProgress288>div{height:8px;flex:1;background:#16364e;border-radius:99px;overflow:hidden}.stage6GateProgress288 i{display:block;height:100%;width:50%;background:#f0c34d;border-radius:99px}
+.stage6Question288{font-size:clamp(18px,2.6vw,23px);font-weight:900;line-height:1.5;margin:4px 0 16px}
+.stage6Answers288{display:grid;gap:10px}.stage6Answer288{width:100%;text-align:left;border:1px solid #48728f;background:#102f47;color:#fff;border-radius:13px;padding:13px 15px;font-size:clamp(15px,2vw,18px);line-height:1.45;font-weight:700}
+.stage6Answer288:hover{background:#17415f}.stage6Answer288.correct{border-color:#64d58b;background:#174a35}.stage6Answer288.wrong{border-color:#ff7d7d;background:#51262c}
+.stage6GateFeedback288{min-height:29px;margin-top:13px;font-weight:800;line-height:1.45}.stage6GateNext288{display:block;margin:12px 0 0 auto;min-height:46px;border:0;border-radius:12px;background:#e4b63e;color:#102235;padding:10px 20px;font-weight:900;font-size:16px}.stage6GateNext288:disabled{opacity:.38}
+@media(max-width:600px){.stage6GateQuiz288{padding:7px}.stage6GateCard288{width:98vw;max-height:97vh;padding:15px;border-radius:16px}.stage6Answer288{padding:11px 12px}.stage6GateCard288 h2{margin-right:42px}}
+
+/* =========================================================
+   BUILD 289 — MOBILE/TABLET READING MODE
+   1) Teacher mission is fully scrollable.
+   2) Gameplay HUD/fruit HUD/joystick/attack controls disappear
+      while any reading/photo/exam/dialog overlay is open.
+   ========================================================= */
+html.b289-reading body #hud,
+html.b289-reading body #mobileControls,
+html.b289-reading body .mobile-controls,
+html.b289-reading body #tg096HUD,
+html.b289-reading body #tg097HUD,
+html.b289-reading body #tg098HUD,
+html.b289-reading body #tg099HUD,
+html.b289-reading body #tg100HUD,
+html.b289-reading body #tg101HUD,
+html.b289-reading body #tg102HUD,
+html.b289-reading body [id^="tgAttack"],
+html.b289-reading body [id^="tg096"],
+html.b289-reading body [id^="tg097"],
+html.b289-reading body [id^="tg098"],
+html.b289-reading body [id^="tg099"],
+html.b289-reading body [id^="tg100"],
+html.b289-reading body [id^="tg101"],
+html.b289-reading body [id^="tg102"],
+html.b289-reading body .interaction,
+html.b289-reading body #interactionPrompt{
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+@media (pointer:coarse), (max-width:900px){
+  #dialogModal .dialog-card{
+    max-height:96dvh!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  #dialogModal .dialog-content{
+    min-height:0!important;
+    max-height:calc(96dvh - 32px)!important;
+    display:flex!important;
+    flex-direction:column!important;
+    overflow:hidden!important;
+  }
+  #dialogModal #dialogText{
+    min-height:0!important;
+    flex:1 1 auto!important;
+    max-height:none!important;
+    overflow-y:scroll!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior:contain!important;
+    touch-action:pan-y!important;
+    scrollbar-gutter:stable;
+    padding-right:10px!important;
+  }
+  #dialogModal .dialog-actions{
+    flex:0 0 auto!important;
+    position:sticky!important;
+    bottom:0!important;
+    background:#081a2d!important;
+    padding-top:8px!important;
+    z-index:3!important;
+  }
+  #dialogModal #dialogText::-webkit-scrollbar,
+  .teacherMissionBody267::-webkit-scrollbar{width:8px}
+  #dialogModal #dialogText::-webkit-scrollbar-thumb,
+  .teacherMissionBody267::-webkit-scrollbar-thumb{background:#d7ad39;border-radius:8px}
+  .teacherMissionBody267{
+    min-height:0!important;
+    flex:1 1 auto!important;
+    overflow-y:scroll!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-y!important;
+    overscroll-behavior:contain!important;
+    scrollbar-gutter:stable;
+  }
+}
+
+/* Build 289 — Stage 6 dedicated mission modal: always scroll to every mission item */
+@media (pointer:coarse), (max-width:900px){
+  .teacherMission267{overflow:hidden!important;align-items:center!important}
+  .teacherMissionCard267{
+    height:min(96dvh,760px)!important;
+    max-height:96dvh!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
+  .teacherMissionHead267,.teacherMissionActions267{flex:0 0 auto!important}
+  .teacherMissionBody267{
+    max-height:none!important;
+    height:auto!important;
+    flex:1 1 0!important;
+    min-height:80px!important;
+    overflow-y:scroll!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+}
+
+
+/* =========================================================
+   BUILD 292 — STAGE 6 TABLET TEACHER-MISSION SCROLL
+   Keep the already-good phone layout unchanged.
+   Tablets with touch/coarse pointer get the same vertical mission scroll.
+   ========================================================= */
+@media (pointer:coarse) and (min-width:701px) and (max-width:1400px){
+  .teacherMission267{
+    padding:8px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    overflow:hidden!important;
+  }
+  .teacherMissionCard267{
+    width:min(860px,96vw)!important;
+    height:94dvh!important;
+    max-height:94dvh!important;
+    min-height:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+  .teacherMissionHead267{
+    flex:0 0 auto!important;
+  }
+  .teacherMissionBody267{
+    flex:1 1 0!important;
+    min-height:0!important;
+    max-height:none!important;
+    height:auto!important;
+    overflow-y:scroll!important;
+    overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior:contain!important;
+    touch-action:pan-y!important;
+    scrollbar-gutter:stable!important;
+    padding-right:10px!important;
+  }
+  .teacherMissionActions267{
+    flex:0 0 auto!important;
+    position:sticky!important;
+    bottom:0!important;
+    z-index:3!important;
+    background:#081b2d!important;
+    padding-top:8px!important;
+  }
+  .teacherMissionBody267::-webkit-scrollbar{width:9px}
+  .teacherMissionBody267::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:10px}
+  .teacherMissionBody267::-webkit-scrollbar-thumb{background:#d9a927;border-radius:10px}
+}
+
+/* =========================================================
+   BUILD 307 — ONLY requested Stage 6 tablet/mobile fixes
+   1) Tablet teacher mission: real touch scroll.
+   2) Phone knowledge E prompt: smaller.
+   3) Phone teacher mission: hide E control while open.
+   4) Stage 6 phone: run + jump buttons restored.
+   ========================================================= */
+
+/* 1) Stage 6 tablet mission — allow real finger scrolling despite global body touch-action:none */
+@media (pointer:coarse) and (min-width:701px) and (max-width:1400px){
+  body.stage6-teacher-mission-open307{
+    touch-action:pan-y!important;
+  }
+  body.stage6-teacher-mission-open307 .teacherMission267,
+  body.stage6-teacher-mission-open307 .teacherMissionCard267,
+  body.stage6-teacher-mission-open307 .teacherMissionBody267{
+    touch-action:pan-y!important;
+    overscroll-behavior:contain!important;
+  }
+  body.stage6-teacher-mission-open307 .teacherMissionBody267{
+    overflow-y:scroll!important;
+    -webkit-overflow-scrolling:touch!important;
+    scrollbar-gutter:stable!important;
+    scrollbar-width:auto!important;
+  }
+  body.stage6-teacher-mission-open307 .teacherMissionBody267::-webkit-scrollbar{width:11px!important}
+  body.stage6-teacher-mission-open307 .teacherMissionBody267::-webkit-scrollbar-track{background:rgba(255,255,255,.08)!important;border-radius:10px!important}
+  body.stage6-teacher-mission-open307 .teacherMissionBody267::-webkit-scrollbar-thumb{background:#d9a927!important;border-radius:10px!important}
+}
+
+/* 2) ONLY phone Stage 6 — make the knowledge prompt compact */
+@media (pointer:coarse) and (max-width:700px){
+  #knowledgeEPrompt275.knowledge-e-prompt275{
+    width:auto!important;
+    min-width:0!important;
+    max-width:62vw!important;
+    padding:7px 11px!important;
+    font-size:12px!important;
+    line-height:1.25!important;
+    bottom:88px!important;
+    border-width:2px!important;
+    border-radius:11px!important;
+    white-space:normal!important;
+  }
+  #knowledgeEPrompt275.knowledge-e-prompt275 b{
+    min-width:20px!important;
+    padding:1px 5px!important;
+  }
+
+  /* 3) ONLY while Stage 6 teacher mission is open — E cannot overlap Close */
+  body.stage6-teacher-mission-open307 #eBtn{
+    display:none!important;
+    pointer-events:none!important;
+  }
+
+  /* 4) Stage 6 mobile run/jump controls */
+  #stage6RunBtn307,#stage6JumpBtn307{
+    position:absolute;
+    bottom:26px;
+    width:76px;
+    height:76px;
+    border-radius:50%;
+    border:2px solid #d6a93d;
+    background:#102b46e8;
+    color:#fff;
+    font-weight:900;
+    font-size:17px;
+    pointer-events:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:3;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:none;
+  }
+  #stage6RunBtn307{right:116px}
+  #stage6JumpBtn307{right:206px;font-size:24px}
+  #stage6RunBtn307 small,#stage6JumpBtn307 small{font-size:10px;font-weight:700;margin-top:2px}
+  #stage6RunBtn307.active{filter:brightness(1.25);transform:scale(.96)}
+  body.stage6-teacher-mission-open307 #stage6RunBtn307,
+  body.stage6-teacher-mission-open307 #stage6JumpBtn307{display:none!important}
+}
+
+
+/* =========================================================
+   BUILD 308 — STAGE 6 PHONE LANDSCAPE PROMPT FINAL FIX
+   Phone-only. Uses landscape height so wide Android phones match.
+   ========================================================= */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px),
+       (hover:none) and (orientation:landscape) and (max-height:600px) {
+  #knowledgeEPrompt275.knowledge-e-prompt275{
+    width:auto!important;
+    min-width:0!important;
+    max-width:44vw!important;
+    bottom:74px!important;
+    padding:6px 10px!important;
+    border-width:2px!important;
+    border-radius:10px!important;
+    font-size:11px!important;
+    line-height:1.15!important;
+    white-space:nowrap!important;
+    z-index:84!important;
+  }
+  #knowledgeEPrompt275.knowledge-e-prompt275 b{
+    min-width:18px!important;
+    margin:0 2px!important;
+    padding:1px 4px!important;
+  }
+
+  /* When teacher mission is open, the knowledge prompt must not remain on top. */
+  body.stage6-teacher-mission-open307 #knowledgeEPrompt275,
+  body.stage6-teacher-mission-open308 #knowledgeEPrompt275{
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+}
+
+
+/* =========================================================
+   BUILD 309 — REMOVE STAGE 6 PHONE RUN/JUMP BUTTONS
+   Stage 6 phone only. Other controls and platforms unchanged.
+   ========================================================= */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px),
+       (hover:none) and (orientation:landscape) and (max-height:600px) {
+  #runBtn, #jumpBtn,
+  .run-btn, .jump-btn,
+  [data-action="run"], [data-action="jump"] {
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+}
+
+
+/* =========================================================
+   BUILD 311 — PIN 5 TOUCH READING ONLY
+   Stage 6, knowledge pin 5 only. Other knowledge pins unchanged.
+   ========================================================= */
+@media (pointer:coarse), (hover:none) {
+  #knowledgePin5Modal282{
+    touch-action:pan-y!important;
+  }
+  #knowledgePin5Modal282 .knowledgePin1Card269{
+    min-height:0!important;
+    height:min(94dvh,760px)!important;
+    max-height:94dvh!important;
+    overflow:hidden!important;
+  }
+  #knowledgePin5Content282.knowledgePin1Content269{
+    flex:1 1 0!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior:contain!important;
+    touch-action:pan-y!important;
+    scrollbar-width:auto!important;
+    padding-right:8px!important;
+  }
+  #knowledgePin5Content282 > h3{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    margin:0 0 8px!important;
+    color:#ffe28a!important;
+  }
+  #knowledgePin5Content282 > .knowledgeImageWrap269{
+    position:static!important;
+    margin:0 0 10px!important;
+  }
+  #knowledgePin5Content282 > .knowledgeImageWrap269 img{
+    width:100%!important;
+    max-height:28dvh!important;
+    object-fit:contain!important;
+  }
+  #knowledgePin5Content282 > p,
+  #knowledgePin5Content282 > div:not(.knowledgeImageWrap269){
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  #knowledgePin5Content282::-webkit-scrollbar{width:10px!important}
+  #knowledgePin5Content282::-webkit-scrollbar-track{
+    background:rgba(255,255,255,.07)!important;border-radius:10px!important
+  }
+  #knowledgePin5Content282::-webkit-scrollbar-thumb{
+    background:#d9a927!important;border-radius:10px!important
+  }
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:650px),
+       (hover:none) and (orientation:landscape) and (max-height:650px) {
+  #knowledgePin5Modal282 .knowledgePin1Card269{
+    height:96dvh!important;max-height:96dvh!important;padding:7px 9px!important
+  }
+  #knowledgePin5Content282 > .knowledgeImageWrap269 img{max-height:22dvh!important}
+  #knowledgePin5Content282{font-size:12px!important;line-height:1.48!important}
+}
+
+
+/* =========================================================
+   BUILD 314 — STAGE 6 PIN 5 PHONE TWO-COLUMN READABLE LAYOUT
+   ONLY Stage 6 / Pin 5 / phone landscape.
+   Text left, image right, readable without affecting other pins.
+   ========================================================= */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:650px),
+       (hover:none) and (orientation:landscape) and (max-height:650px) {
+
+  #knowledgePin5Modal282{
+    padding:4px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    touch-action:pan-y!important;
+  }
+
+  #knowledgePin5Modal282 .knowledgePin1Card269{
+    width:98vw!important;
+    max-width:1100px!important;
+    height:96dvh!important;
+    max-height:96dvh!important;
+    min-height:0!important;
+    padding:8px 10px!important;
+    overflow:hidden!important;
+  }
+
+  /* Main Pin 5 reading area: two columns */
+  #knowledgePin5Content282.knowledgePin1Content269{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.35fr) minmax(250px,.9fr)!important;
+    grid-template-areas:
+      "title image"
+      "text image";
+    column-gap:14px!important;
+    row-gap:6px!important;
+    align-items:start!important;
+
+    flex:1 1 0!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior:contain!important;
+    touch-action:pan-y!important;
+    padding:6px 8px 10px!important;
+  }
+
+  #knowledgePin5Content282 > h3{
+    grid-area:title!important;
+    margin:0 0 4px!important;
+    font-size:16px!important;
+    line-height:1.25!important;
+    color:#ffe28a!important;
+  }
+
+  /* Keep the actual image large and clear on the right */
+  #knowledgePin5Content282 > .knowledgeImageWrap269{
+    grid-area:image!important;
+    position:sticky!important;
+    top:0!important;
+    margin:0!important;
+    padding:6px!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    align-self:start!important;
+  }
+
+  #knowledgePin5Content282 > .knowledgeImageWrap269 img{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    max-height:64dvh!important;
+    object-fit:contain!important;
+    background:#fff!important;
+    border-radius:8px!important;
+  }
+
+  #knowledgePin5Content282 > .knowledgeImageWrap269 .knowledgeCaption269,
+  #knowledgePin5Content282 > .knowledgeImageWrap269 figcaption{
+    font-size:9px!important;
+    line-height:1.35!important;
+    margin-top:5px!important;
+  }
+
+  /* All non-image information flows in left column */
+  #knowledgePin5Content282 > p,
+  #knowledgePin5Content282 > div:not(.knowledgeImageWrap269),
+  #knowledgePin5Content282 > ul,
+  #knowledgePin5Content282 > ol{
+    grid-column:1!important;
+    min-width:0!important;
+  }
+
+  #knowledgePin5Content282{
+    font-size:12px!important;
+    line-height:1.5!important;
+  }
+
+  #knowledgePin5Content282 p{
+    margin:0 0 8px!important;
+  }
+
+  /* Give the reader a visible scrollbar on the text side */
+  #knowledgePin5Content282::-webkit-scrollbar{width:9px!important}
+  #knowledgePin5Content282::-webkit-scrollbar-track{
+    background:rgba(255,255,255,.07)!important;
+    border-radius:10px!important;
+  }
+  #knowledgePin5Content282::-webkit-scrollbar-thumb{
+    background:#d9a927!important;
+    border-radius:10px!important;
+  }
+}
+
+
+/* =========================================================
+   BUILD 315 — STAGE 6 PIN 5 PHONE IMAGE LEFT TEXT RIGHT
+   ONLY Stage 6 / Pin 5 / phone landscape.
+   Fix image overlap by removing sticky behavior.
+   ========================================================= */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:650px),
+       (hover:none) and (orientation:landscape) and (max-height:650px) {
+
+  #knowledgePin5Content282.knowledgePin1Content269{
+    display:grid!important;
+    grid-template-columns:minmax(250px,.9fr) minmax(0,1.35fr)!important;
+    grid-template-areas:
+      "image title"
+      "image text";
+    column-gap:14px!important;
+    row-gap:6px!important;
+    align-items:start!important;
+  }
+
+  #knowledgePin5Content282 > h3{
+    grid-area:title!important;
+    margin:0 0 4px!important;
+  }
+
+  #knowledgePin5Content282 > .knowledgeImageWrap269{
+    grid-area:image!important;
+    position:static!important;
+    top:auto!important;
+    align-self:start!important;
+    margin:0!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+    z-index:auto!important;
+  }
+
+  #knowledgePin5Content282 > .knowledgeImageWrap269 img{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    max-height:64dvh!important;
+    object-fit:contain!important;
+    position:static!important;
+    transform:none!important;
+  }
+
+  #knowledgePin5Content282 > p,
+  #knowledgePin5Content282 > div:not(.knowledgeImageWrap269),
+  #knowledgePin5Content282 > ul,
+  #knowledgePin5Content282 > ol{
+    grid-column:2!important;
+    min-width:0!important;
+    position:static!important;
+  }
+}
+
+
+/* BUILD 316 — Stage 6 Pin 5: question is a clean separate page, never mixed with article/image. */
+#knowledgePin5Modal282.pin5QuizPage316 #knowledgePin5Content282{display:none!important}
+#knowledgePin5Modal282.pin5QuizPage316 #knowledgePin5Quiz282{
+  display:block!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  touch-action:pan-y!important;
+  min-height:0!important;
+}
+#knowledgePin5Modal282.pin5QuizPage316 .knowledgePin1Card269{overflow:hidden!important}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:650px){
+  #knowledgePin5Modal282.pin5QuizPage316 #knowledgePin5Quiz282{
+    flex:1 1 0!important;
+    padding:8px!important;
+  }
+}

@@ -1,0 +1,13 @@
+BUILD 297 — Interaction Click Sound
+
+Base: Build 296 StudentCombatSFX
+Added shared interaction sound: u_1thl5d0szy-memeclick-506437.mp3
+Used for:
+- Keyboard E interaction
+- Mobile E / explore button
+- Accept/close mission dialog
+- Open/close reading content
+- Previous/next knowledge pages
+- Open/close and navigate real-location photos
+
+All Build 296 menu music, stage music, walking, jumping, bow, melee and defeat sounds remain unchanged.

@@ -1,0 +1,10 @@
+ChanPhanKan Build 194 — Stage 2 Phairi Phinat fixes
+Base: Build 193
+Date: 2026-08-22
+
+Changes are limited to Stage 2 only:
+1. Both Armstrong cannons now point outward in the same direction as the hill staircase entrance (+Z), away from the white chedi.
+2. Walking fruit monsters now randomly spawn only at curated positions on top of the hill/terraces and continuously follow terrainHeightAt(), preventing them from spawning or walking beneath the hill mesh.
+3. The photo pin near the right-side cannon/tree was moved to an open position so it no longer overlaps the tree canopy.
+
+Entrance screen and all other stages remain unchanged from Build 193.

@@ -1,0 +1,4 @@
+Build 284
+- Fix Stage 6 -> Stage 7 freeze by releasing Three.js WebGL context before navigation.
+- Add early Stage 7 loading-overlay release safeguard.
+- No gameplay/content changes to completed Stage 6 pins or other stages.

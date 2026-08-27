@@ -1,0 +1,5 @@
+Build 283
+- Stage 6: replaced final old evidence pin with royal-family support knowledge pin.
+- Uses 2 user-supplied historical portraits.
+- Added 3-page reading + summary quiz.
+- Preserved all other Stage 6 systems and pins from Build 282.

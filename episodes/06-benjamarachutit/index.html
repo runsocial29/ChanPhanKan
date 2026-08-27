@@ -1,0 +1,390 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>จันท์ผ่านกาล — ด่าน 6 เบญจมราชูทิศ</title><link rel="stylesheet" href="css/game.css?v=292">
+<style id="b306-tablet-mission-scroll-fix">
+@media (min-width: 768px) and (max-width: 1366px) and (pointer: coarse) {
+  .mission-modal .modal-body,
+  .mission-dialog .modal-body,
+  #missionModal .modal-body,
+  #missionPanel .modal-body,
+  .mission-content,
+  .mission-scroll {
+    max-height: 62vh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: auto;
+    touch-action: pan-y !important;
+  }
+  .mission-modal .modal-body::-webkit-scrollbar,
+  .mission-dialog .modal-body::-webkit-scrollbar,
+  #missionModal .modal-body::-webkit-scrollbar,
+  #missionPanel .modal-body::-webkit-scrollbar,
+  .mission-content::-webkit-scrollbar,
+  .mission-scroll::-webkit-scrollbar { width: 10px; }
+}
+</style>
+
+
+<style id="b306-stage6-mobile-only-fix">
+@media (max-width: 767px) and (pointer: coarse) {
+  /* Smaller stage-6 knowledge prompt only on phones */
+  #interactPrompt, .interact-prompt, #knowledgePrompt, .knowledge-prompt, .prompt-box {
+    max-width: 72vw !important;
+    width: auto !important;
+    padding: 8px 12px !important;
+    font-size: clamp(14px, 4vw, 20px) !important;
+    line-height: 1.2 !important;
+  }
+  /* Restore stage-6 run/jump controls if hidden by stage-specific mobile rules */
+  #runBtn, .run-btn, [data-action="run"],
+  #jumpBtn, .jump-btn, [data-action="jump"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+}
+</style>
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="จันท์ผ่านกาล">
+<meta name="mobile-web-app-capable" content="yes">
+
+<style id="b311-ios-standalone-style">
+#iosInstallButton311,#iosInstallHelp311{display:none}
+html.b311-ios-safari #iosInstallButton311{
+  display:block;width:100%;box-sizing:border-box;margin-top:9px;padding:12px 14px;
+  border:0;border-radius:12px;background:#111;color:#fff;font-weight:900;font-size:15px
+}
+html.b311-ios-safari #iosInstallHelp311{
+  margin-top:8px;padding:10px 11px;border-radius:10px;background:rgba(255,255,255,.09);
+  color:#fff;font-size:12px;line-height:1.5;text-align:left
+}
+html.b311-ios-safari:not(.b311-ios-standalone) #mobileLaunchButton{
+  display:none!important;
+}
+</style>
+
+<link rel="manifest" href="../../manifest.webmanifest">
+<meta name="theme-color" content="#071b2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="จันท์ผ่านกาล">
+</head><body>
+<div id="mobileLaunchGate" class="mobile-launch-gate hidden">
+  <div class="mobile-launch-card">
+    <div class="mobile-launch-icon">📱</div>
+    <h2>เล่นเกมบนมือถือ</h2>
+    <p>กดเพื่อเข้าโหมดเต็มจอแนวนอน</p>
+    <button id="mobileLaunchButton">▶ เล่นแบบเต็มจอแนวนอน</button>
+    <small>หากเครื่องไม่หมุนอัตโนมัติ ให้หมุนมือถือเป็นแนวนอนหลังจากกดปุ่ม</small>
+  </div>
+</div>
+<div id="game"></div><div id="hud"><a class="back" href="../../index.html?resumeMusic=1">← กลับเมนู</a><div class="mission"><b>⏳ ภารกิจ : ความทรงจำที่หายไป</b><span id="missionText">ตามหาหลักฐาน 5 ชิ้น และผ่านแบบทดสอบประจำด่าน 2 ข้อ เพื่อฟื้นเส้นเวลา พ.ศ. 2454</span><div class="progress"><i></i></div></div><div class="stats"><b>ด่าน 6</b><span>📜 หลักฐาน <strong id="count">0 / 5</strong></span><span>⭐ <strong id="score">0</strong></span></div></div>
+<div id="era">พ.ศ. ๒๔๕๔ • โรงเรียนเบญจมราชูทิศ มณฑลจันทบุรี</div><div id="tip">WASD เดิน • ลากเมาส์หมุนกล้อง • E ตรวจสอบหลักฐาน</div><div id="mobile"><div id="joy"><i></i></div><button id="eBtn">E<small>สำรวจ</small></button></div><div id="toast"></div>
+<!-- Build 281: หมุดชมภาพจริง สิงห์ศิลาคู่ฟ้าเหลือง -->
+<div id="singhaPhotoModal281" class="singhaPhotoModal281 hidden" aria-hidden="true">
+  <div class="singhaPhotoCard281" role="dialog" aria-modal="true" aria-label="สิงห์ศิลาคู่ฟ้าเหลือง">
+    <button id="singhaPhotoClose281" class="singhaPhotoClose281" type="button" aria-label="ปิด">✕</button>
+    <div class="singhaPhotoHead281">
+      <div class="singhaPhotoKicker281">📷 ภาพจริงจากโรงเรียน</div>
+      <h2>สิงห์ศิลาคู่ฟ้าเหลือง</h2>
+      <div id="singhaPhotoCount281" class="singhaPhotoCount281">ภาพ 1 / 4</div>
+    </div>
+    <div class="singhaPhotoViewport281">
+      <img id="singhaPhotoImg281" src="assets/singha-photo-1.jpg" alt="สิงห์ศิลาคู่ฟ้าเหลือง">
+    </div>
+    <div id="singhaPhotoCaption281" class="singhaPhotoCaption281"></div>
+    <div class="singhaPhotoNav281">
+      <button id="singhaPhotoPrev281" type="button">← ภาพก่อนหน้า</button>
+      <button id="singhaPhotoNext281" type="button">ภาพถัดไป →</button>
+    </div>
+  </div>
+</div>
+<div id="knowledgeEPrompt275" class="knowledge-e-prompt275 hidden">📖 กด <b>E</b> เพื่ออ่านความรู้</div>
+
+<div id="teacherMission267" class="teacherMission267 hidden">
+  <div class="teacherMissionCard267">
+    <div class="teacherMissionHead267">
+      <img src="assets/teacher-nirun-real.jpg" alt="ครูนิรันต์">
+      <div><b>ครูนิรันต์</b><span>ภารกิจประจำด่าน</span></div>
+    </div>
+    <div id="teacherMissionBody267" class="teacherMissionBody267"></div>
+    <div class="teacherMissionActions267">
+      <button id="teacherMissionAccept267">รับภารกิจ</button>
+      <button id="teacherMissionClose267">ปิด</button>
+    </div>
+  </div>
+</div>
+
+<div id="knowledgePin1Modal269" class="knowledgePin1Modal269 hidden" aria-hidden="true">
+  <div class="knowledgePin1Card269" role="dialog" aria-modal="true" aria-labelledby="knowledgePin1Title269">
+    <div class="knowledgePin1Top269">
+      <div>
+        <small>📚 หมุดความรู้ที่ 1 · ด่าน 6</small>
+        <h2 id="knowledgePin1Title269">จากวัดกลางสู่โรงเรียนเบญจมราชูทิศ</h2>
+      </div>
+      <button id="knowledgePin1Close269" class="knowledgePin1Close269" aria-label="ปิด">×</button>
+    </div>
+
+    <div class="knowledgePin1Progress269">
+      <span id="knowledgePin1PageLabel269">หน้า 1 / 5</span>
+      <div><i id="knowledgePin1ProgressBar269"></i></div>
+    </div>
+
+    <div id="knowledgePin1Content269" class="knowledgePin1Content269"></div>
+
+    <div id="knowledgePin1Quiz269" class="knowledgePin1Quiz269 hidden"></div>
+
+    <div class="knowledgePin1Actions269">
+      <button id="knowledgePin1Prev269" class="knowledgePin1Secondary269">← ก่อนหน้า</button>
+      <button id="knowledgePin1Next269" class="knowledgePin1Primary269">ถัดไป →</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="knowledgePin2Modal278" class="knowledgePin1Modal269 hidden" aria-hidden="true">
+  <div class="knowledgePin1Card269" role="dialog" aria-modal="true" aria-labelledby="knowledgePin2Title278">
+    <div class="knowledgePin1Top269">
+      <div>
+        <small>📚 หมุดความรู้ที่ 2 · ด่าน 6</small>
+        <h2 id="knowledgePin2Title278">กิจการลูกเสือของโรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี</h2>
+      </div>
+      <button id="knowledgePin2Close278" class="knowledgePin1Close269" aria-label="ปิด">×</button>
+    </div>
+    <div class="knowledgePin1Progress269">
+      <span id="knowledgePin2PageLabel278">หน้า 1 / 5</span>
+      <div><i id="knowledgePin2ProgressBar278"></i></div>
+    </div>
+    <div id="knowledgePin2Content278" class="knowledgePin1Content269"></div>
+    <div id="knowledgePin2Quiz278" class="knowledgePin1Quiz269 hidden"></div>
+    <div class="knowledgePin1Actions269">
+      <button id="knowledgePin2Prev278" class="knowledgePin1Secondary269">← ก่อนหน้า</button>
+      <button id="knowledgePin2Next278" class="knowledgePin1Primary269">ถัดไป →</button>
+    </div>
+  </div>
+</div>
+
+
+<div id="knowledgePin3Modal279" class="knowledgePin1Modal269 hidden" aria-hidden="true">
+  <div class="knowledgePin1Card269" role="dialog" aria-modal="true" aria-labelledby="knowledgePin3Title279">
+    <div class="knowledgePin1Top269">
+      <div><small>🏫 หมุดความรู้ใหม่ · ด่าน 6</small><h2 id="knowledgePin3Title279">อาคารเรียนหลังแรกของโรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี</h2></div>
+      <button id="knowledgePin3Close279" class="knowledgePin1Close269" aria-label="ปิด">×</button>
+    </div>
+    <div class="knowledgePin1Progress269"><span id="knowledgePin3PageLabel279">หน้า 1 / 6</span><div><i id="knowledgePin3ProgressBar279"></i></div></div>
+    <div id="knowledgePin3Content279" class="knowledgePin1Content269"></div>
+    <div id="knowledgePin3Quiz279" class="knowledgePin1Quiz269 hidden"></div>
+    <div class="knowledgePin1Actions269">
+      <button id="knowledgePin3Prev279" class="knowledgePin1Secondary269">← ก่อนหน้า</button>
+      <button id="knowledgePin3Next279" class="knowledgePin1Primary269">ถัดไป →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Build 282: ปรับหมุดเดิมบริเวณครู เป็นพระพุทธเบญจมราชูทิศฯ + โต๊ะเรียนเกียรติยศ -->
+<div id="knowledgePin5Modal282" class="knowledgePin1Modal269 hidden" aria-hidden="true">
+  <div class="knowledgePin1Card269" role="dialog" aria-modal="true" aria-labelledby="knowledgePin5Title282">
+    <div class="knowledgePin1Top269">
+      <div><small>🏛️ มรดกทรงคุณค่าของโรงเรียน · ด่าน 6</small><h2 id="knowledgePin5Title282">พระพุทธเบญจมราชูทิศสถิตบัลลังก์ และโต๊ะเรียนเกียรติยศ</h2></div>
+      <button id="knowledgePin5Close282" class="knowledgePin1Close269" aria-label="ปิด">×</button>
+    </div>
+    <div class="knowledgePin1Progress269"><span id="knowledgePin5PageLabel282">หน้า 1 / 5</span><div><i id="knowledgePin5ProgressBar282"></i></div></div>
+    <div id="knowledgePin5Content282" class="knowledgePin1Content269"></div>
+    <div id="knowledgePin5Quiz282" class="knowledgePin1Quiz269 hidden"></div>
+    <div class="knowledgePin1Actions269">
+      <button id="knowledgePin5Prev282" class="knowledgePin1Secondary269">← ก่อนหน้า</button>
+      <button id="knowledgePin5Next282" class="knowledgePin1Primary269">ถัดไป →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Build 283: หมุดสุดท้าย พระบรมวงศานุวงศ์ทรงพระกรุณาต่อโรงเรียน -->
+<div id="knowledgePin4Modal283" class="knowledgePin1Modal269 hidden" aria-hidden="true">
+  <div class="knowledgePin1Card269" role="dialog" aria-modal="true" aria-labelledby="knowledgePin4Title283">
+    <div class="knowledgePin1Top269">
+      <div><small>👑 พระกรุณาธิคุณต่อการศึกษา · ด่าน 6</small><h2 id="knowledgePin4Title283">พระบรมวงศานุวงศ์ทรงพระกรุณาต่อโรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี</h2></div>
+      <button id="knowledgePin4Close283" class="knowledgePin1Close269" aria-label="ปิด">×</button>
+    </div>
+    <div class="knowledgePin1Progress269"><span id="knowledgePin4PageLabel283">หน้า 1 / 3</span><div><i id="knowledgePin4ProgressBar283"></i></div></div>
+    <div id="knowledgePin4Content283" class="knowledgePin1Content269"></div>
+    <div id="knowledgePin4Quiz283" class="knowledgePin1Quiz269 hidden"></div>
+    <div class="knowledgePin1Actions269">
+      <button id="knowledgePin4Prev283" class="knowledgePin1Secondary269">← ก่อนหน้า</button>
+      <button id="knowledgePin4Next283" class="knowledgePin1Primary269">ถัดไป →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Build 288: แบบทดสอบผ่านด่าน 6 จำนวน 2 ข้อ -->
+<div id="stage6GateQuiz288" class="stage6GateQuiz288 hidden" aria-hidden="true">
+  <div class="stage6GateCard288" role="dialog" aria-modal="true" aria-labelledby="stage6GateTitle288">
+    <button id="stage6GateClose288" class="stage6GateClose288" type="button" aria-label="ปิด">×</button>
+    <div class="stage6GateKicker288">📝 แบบทดสอบประจำหน่วย · ด่าน 6</div>
+    <h2 id="stage6GateTitle288">โรงเรียนเบญจมราชูทิศ จังหวัดจันทบุรี</h2>
+    <div class="stage6GateProgress288"><span id="stage6GateProgressText288">ข้อ 1 / 2</span><div><i id="stage6GateProgressBar288"></i></div></div>
+    <div id="stage6GateBody288"></div>
+  </div>
+</div>
+
+<div id="modal" class="hidden"><div class="card"><button id="close">×</button><div class="year" id="year"></div><h2 id="title"></h2><img id="photo"><p id="text"></p><div id="quiz"></div></div></div>
+<div id="intro"><div id="timeflash"></div><div class="portal"></div><div class="introcard"><small>จันท์ผ่านกาล • TIME PORTAL</small><h1>ความทรงจำ<br><em>เบญจมราชูทิศ</em></h1><div class="timeline"><span>พ.ศ. ๒๕๖๙</span><b>⟶</b><span>พ.ศ. ๒๔๕๔</span></div><p>ประวัติศาสตร์ของโรงเรียนกำลังเลือนหายจากเส้นเวลา คุณต้องย้อนกลับไปยังจุดเริ่มต้น ตามหาหลักฐาน 5 ชิ้น และผ่านแบบทดสอบประจำด่าน 2 ข้อ และประกอบ “ความทรงจำของเบญจมราชูทิศ” ให้สมบูรณ์</p><button id="start">เปิดประตูย้อนเวลา</button></div></div>
+<div id="finale" class="hidden"><div class="finalcard"><div class="seal">✓</div><small>ภารกิจด่าน 6 สำเร็จ 100%</small><h1>ประวัติศาสตร์ได้รับการฟื้นคืนแล้ว</h1><p>คุณศึกษาหลักฐานครบทั้ง 5 ชิ้น และตอบคำถามประจำด่านถูกต้องครบ 2 ข้อแล้ว</p><div class="finalscore">⭐ 100 / 100</div><button id="nextStage270_6">ไปด่านที่ 7 วังสวนบ้านแก้ว →</button><button id="finalClose">กลับไปสำรวจโรงเรียน</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script><script src="../../shared/player-sfx.js?v=299"></script><script src="../../shared/mobile-stage-continuation.js?v=305"></script>
+  <script src="js/game.js?v=296"></script>  <script src="../../shared/stage-music.js?v=301"></script>
+
+<script id="b306-stage6-e-modal-guard">
+(function(){
+  function modalOpen(){
+    const sels=['#missionModal','.mission-modal','#missionPanel','.mission-dialog','.modal.show','.modal.open'];
+    return sels.some(s=>Array.from(document.querySelectorAll(s)).some(el=>{
+      const cs=getComputedStyle(el);
+      return cs.display!=='none' && cs.visibility!=='hidden' && cs.opacity!=='0';
+    }));
+  }
+  function isEControl(el){
+    return !!(el && el.closest && el.closest('#interactBtn,.interact-btn,#eBtn,.e-btn,[data-action="interact"]'));
+  }
+  ['pointerdown','touchstart','click'].forEach(type=>{
+    document.addEventListener(type,function(ev){
+      if(modalOpen() && isEControl(ev.target)){
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+      }
+    },true);
+  });
+})();
+</script>
+
+
+<script id="b311-ios-standalone-helper">
+(function(){
+  const isiPhone=/iPhone|iPod/i.test(navigator.userAgent);
+  if(!isiPhone) return;
+
+  const standalone=(navigator.standalone===true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+
+  document.documentElement.classList.add("b311-ios-safari");
+  if(standalone) document.documentElement.classList.add("b311-ios-standalone");
+
+  const launch=document.getElementById("mobileLaunchButton");
+  const card=launch && launch.closest(".mobile-launch-card");
+
+  if(card && !document.getElementById("iosInstallButton311")){
+    const btn=document.createElement("button");
+    btn.id="iosInstallButton311";
+    btn.type="button";
+    btn.textContent=standalone ? "▶ เข้าเกมเต็มจอ iPhone" : " วิธีเปิดเต็มจอ iPhone";
+
+    const help=document.createElement("div");
+    help.id="iosInstallHelp311";
+    help.style.display="none";
+
+    card.insertBefore(btn, launch || card.firstChild);
+    if(launch) card.insertBefore(help, launch.nextSibling);
+    else card.appendChild(help);
+
+    btn.addEventListener("click",function(e){
+      e.preventDefault();
+      e.stopPropagation();
+
+      if(standalone){
+        help.style.display="none";
+        if(launch) launch.click();
+        return;
+      }
+
+      help.style.display="block";
+      help.innerHTML=
+        '<b>iPhone ต้องเพิ่มเกมไปยังหน้าจอโฮมก่อนจึงจะเปิดแบบเต็มพื้นที่ได้</b><br>'+
+        '1) แตะปุ่ม <b>แชร์</b> ของ Safari<br>'+
+        '2) เลือก <b>เพิ่มไปยังหน้าจอโฮม</b><br>'+
+        '3) เปิด “จันท์ผ่านกาล” จากไอคอนบนหน้าจอโฮม<br>'+
+        '4) จากนั้นกดปุ่ม “เข้าเกมเต็มจอ iPhone”';
+    },{passive:false});
+  }
+
+  // In iPhone standalone mode, force Back Menu to the actual root menu.
+  if(standalone){
+    document.addEventListener("click",function(e){
+      const a=e.target.closest && e.target.closest('a.back, a[href*="../../index.html"]');
+      if(!a) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const target=new URL("../../index.html?resumeMusic=1&iosStandalone=1", location.href).href;
+      location.assign(target);
+    },true);
+  }
+})();
+</script>
+
+
+
+<script id="b313-ios-standalone-backmenu-fix">
+(function(){
+  const isiPhone=/iPhone|iPod/i.test(navigator.userAgent);
+  if(!isiPhone) return;
+
+  const standalone=(navigator.standalone===true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  if(!standalone) return;
+
+  const rootUrl=new URL("../../index.html?resumeMusic=1&pwa=1&fromStandalone=1", location.href).href;
+
+  function isBackMenu(el){
+    if(!el || !el.closest) return null;
+    const a=el.closest("a,button");
+    if(!a) return null;
+    const txt=(a.textContent||"").trim();
+    const href=(a.getAttribute && a.getAttribute("href")) || "";
+    const cls=(a.className||"").toString();
+    if(
+      /กลับเมนู|เมนูหลัก/i.test(txt) ||
+      /\bback\b/i.test(cls) ||
+      /(?:^|\/)\.\.\/\.\.\/index\.html/i.test(href)
+    ) return a;
+    return null;
+  }
+
+  function goMenu313(ev){
+    const a=isBackMenu(ev && ev.target);
+    if(!a) return;
+    if(ev){
+      ev.preventDefault();
+      ev.stopPropagation();
+      if(ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+    }
+    try{
+      // Replace current stage entry so iOS standalone does not keep a broken stage history entry.
+      location.replace(rootUrl);
+    }catch(_){
+      location.href=rootUrl;
+    }
+  }
+
+  function patchLinks(){
+    document.querySelectorAll('a.back, a[href*="../../index.html"], a[href*="../index.html"]').forEach(a=>{
+      const txt=(a.textContent||"").trim();
+      if(/กลับเมนู|เมนูหลัก/i.test(txt) || a.classList.contains("back")){
+        a.setAttribute("href",rootUrl);
+        a.setAttribute("target","_self");
+        a.removeAttribute("download");
+      }
+    });
+  }
+
+  patchLinks();
+  new MutationObserver(patchLinks).observe(document.documentElement,{subtree:true,childList:true});
+
+  // Capture both pointer/touch and click because some stage handlers suppress one or the other.
+  document.addEventListener("pointerdown",goMenu313,true);
+  document.addEventListener("touchend",goMenu313,{capture:true,passive:false});
+  document.addEventListener("click",goMenu313,true);
+})();
+</script>
+
+</body></html>
